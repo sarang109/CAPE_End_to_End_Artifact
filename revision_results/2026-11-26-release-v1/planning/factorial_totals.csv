@@ -1,0 +1,6 @@
+strategy,operations,allow,deny,step_up,unsafe_allow,legitimate_completed,attempts_measured,mean_attempts,p95_attempts,max_attempts,cost_measured,mean_cost,p95_cost,max_cost,planning_ns_measured,mean_planning_ns,p95_planning_ns,max_planning_ns,allocator_peak_bytes_measured,mean_allocator_peak_bytes,p95_allocator_peak_bytes,max_allocator_peak_bytes,loopback_elapsed_ms_measured,mean_loopback_elapsed_ms,p95_loopback_elapsed_ms,max_loopback_elapsed_ms,worst_query_cost_measured,mean_worst_query_cost,p95_worst_query_cost,max_worst_query_cost,worst_objective_measured,mean_worst_objective,p95_worst_objective,max_worst_objective
+FULL,640,237,0,403,0,237,640,6.0,6.0,6.0,640,13.0,13.0,13.0,640,135177.670313,984583.0,1151042.0,640,4948.5375,5568.0,5592.0,0,,,,0,,,,0,,,
+AFFECTED,640,240,0,400,0,240,640,1.6875,6.0,6.0,640,3.75625,13.0,13.0,640,163929.88125,982791.0,1090500.0,640,4629.5,5408.0,5568.0,0,,,,0,,,,0,,,
+RESIDUAL,640,240,0,400,0,240,640,1.157812,5.0,6.0,640,2.596875,12.0,13.0,640,107671.248438,978167.0,1074250.0,640,4611.2,5080.0,5240.0,0,,,,0,,,,0,,,
+GREEDY,640,240,0,400,0,240,640,0.879687,5.0,5.0,640,1.754687,12.0,12.0,640,117705.279688,978875.0,1108083.0,640,5330.375,8744.0,9536.0,0,,,,0,,,,0,,,
+CWR,640,240,0,400,0,240,640,0.879687,5.0,5.0,640,1.754687,12.0,12.0,640,119098.16875,977917.0,1121750.0,640,5798.134375,10840.0,12520.0,0,,,,0,,,,0,,,

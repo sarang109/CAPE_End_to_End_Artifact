@@ -4,13 +4,88 @@ This artifact evaluates CAPE at an executable agentic-payment boundary. It creat
 
 It also contains a prompt-injection agent benchmark against frontier hosted language models (Anthropic Claude, OpenAI GPT, and Google Gemini) through their production APIs. **Google Gemini and OpenAI GPT have been executed with real results below; the Anthropic Claude adapter is included but was not run, so no Claude results are reported.** This is the primary agentic-model evaluation; it is the only track that makes real, non-loopback API calls, and every provider call is gated behind a command-line flag so it cannot run by accident.
 
+## Major revision
+
+The submitted archive remains at base commit `fd299495752153500db479c9715d1ce9c377dde1`. The [submitted SHA-256 manifest](docs/submitted_results.sha256) protects its 64 files. The [release manifest](revision_results/2026-11-26-release-v1/release_manifest.json) maps the rerun from `381dede` to the raw rows and checksums. Earlier revision runs remain under `revision_results/`.
+
+| Study | Results |
+|---|---|
+| Submitted harness, revised Table 2, corrected Table 4, and metadata | [Table and figure lineage](revision_results/2026-11-26-release-v1/local/table_figure_manifest.csv) |
+| Commit-boundary AP2 and matched factorial runs | [AP2 totals](revision_results/2026-11-26-release-v1/planning/ap2_totals.csv) and [factorial totals](revision_results/2026-11-26-release-v1/planning/factorial_totals.csv) |
+| DFMR tie-break and exact ten-source study | [Per-case rows](revision_results/2026-11-26-release-v1/followup/dfmr_followup_runs.csv) and [summary](revision_results/2026-11-26-release-v1/followup/dfmr_followup_summary.csv) |
+| Dense CWR confirmation on fresh seeds | [Paired results](revision_results/2026-11-26-release-v1/dense-cwr/dense_cwr_pairs.csv) |
+| Conservative source merging | [Ten-source summary](revision_results/2026-11-26-release-v1/followup/source_merge_followup_summary.csv) |
+| Periodic and randomized refresh | [Paired seed summaries](revision_results/2026-11-26-release-v1/followup/randomized_refresh_summary.csv) |
+| Controlled payee root faults, OPA, and published traces | [Root-fault summary](revision_results/2026-11-26-release-v1/followup/payee_single_root_fault_summary.csv), [OPA comparison](revision_results/2026-11-26-release-v1/local/held_out_payee_summary.csv), and [trace eligibility log](revision_results/2026-11-26-release-v1/published-traces/published_trace_sources.csv) |
+
+The responding-only tie-break was added after examining ties. The full minimax objective remains primary. In 720 existing five-source settings, mean realized cost fell from 14.62 to 14.33, with identical worst-case objectives and verdicts. On the fresh seeds in this artifact it fell from 12.82 to 12.35. AP2 mean DFMR reads and cost moved from 1.62 and 4.48 to 1.33 and 3.81. The original 1,000-world DFMR mean stayed at 5.196. Full's mean changes from 35.73 to 33.76 when the shared retained source is excluded from its cost.
+
+The submitted factorial uses usable post-cache fetches and models refresh after a version race. Full, Affected, Residual, and CWR retain 4,040, 1,440, 1,101, and 923 fetches. Greedy also uses 923 and matches CWR in every case. The separate commit-boundary harness charges attempted reads and rejects the version race at commit.
+
+The ten-source study completed all 240 cases across fault budgets 1–2 and outage budgets 0–1. The study uses 14 candidates and 400,000 solver states as limits. The published run uses deterministic state limits, and all measured solve times were below 5 seconds. The operational runtime limits stay separate. In the fresh dense CWR study, both trigger settings completed the same 133 of the 204 cases where the original rule switched to Greedy. Mean cost fell from 8.32 to 6.80 on those completions. Median planning times were 1.52 and 1.58 ms, respectively.
+
+On these ten-source graphs, the first four pairwise root merges kept 80 of 80 cases certified at `f=1` and raised mean cost from 3.81 to 4.63. At `f=2` certification fell from 80 to 77 of 80. The all-merged stress case stepped up throughout. Every certification agreed with the fixture truth. The [proof and evidence schema](THREAT_MODEL.md#follow-up-manuscript-text) record the theoretical scope and the proposed manuscript wording.
+
+### Refresh schedules
+
+Each row uses 300 paired seeds and 10,800 decisions per method. Costs are modeled acquisition units per decision.
+
+**15% silent changes**
+
+| Refresh policy | DFMR unsafe | DFMR cost | CWR unsafe | CWR cost |
+|---|---:|---:|---:|---:|
+| No refresh | 3.39% | 1.94 | 3.39% | 5.22 |
+| Every 8th | 4.94% | 3.54 | 5.02% | 6.32 |
+| Every 4th | 4.93% | 4.70 | 4.93% | 7.31 |
+| Random 25% | 3.23% | 4.80 | 3.27% | 7.30 |
+| Every 2nd | 2.46% | 7.71 | 2.46% | 9.78 |
+| Random 50% | 1.89% | 7.78 | 1.93% | 9.51 |
+| Always Full | 0.00% | 14.00 | 0.00% | 14.00 |
+
+**35% silent changes**
+
+| Refresh policy | DFMR unsafe | DFMR cost | CWR unsafe | CWR cost |
+|---|---:|---:|---:|---:|
+| No refresh | 8.33% | 1.74 | 8.33% | 4.75 |
+| Every 8th | 11.37% | 3.25 | 11.74% | 5.68 |
+| Every 4th | 11.87% | 4.41 | 11.87% | 6.68 |
+| Random 25% | 7.71% | 4.55 | 8.02% | 6.86 |
+| Every 2nd | 5.96% | 7.54 | 5.96% | 9.46 |
+| Random 50% | 4.99% | 7.59 | 5.10% | 9.22 |
+| Always Full | 0.00% | 14.00 | 0.00% | 14.00 |
+
+At 15% silent changes, the paired seed-resampling interval for 25% randomized refresh versus no refresh includes zero for both methods.
+
+### Payee conditions
+
+The controlled payee comparison applies forged allow, forged deny, and outage to each of three roots, plus a clean condition. Both CAPE planners complete six of six eligible calls in each condition and never allow an ineligible call. The two-channel reduction completes zero eligible calls in four conditions. This measures the value of the third root under the controlled information sets. The full independent policy uses all roots and is counted once. The release contains 50 published traces from two model archives and records excluded tasks and failed benign references. Archived model labels filled by an adapter are marked accordingly, and unrecorded provider snapshots are explicit.
+
+The [blinded registry author input](revision_results/2026-11-26-release-v1/payee_registry_author_inputs.json) separates proposals from the scoring labels. Use independently supplied per-source Boolean or null records with `--independent-registry` to run the independent registry experiment.
+
+### Reproduce locally
+
+Use Python 3.12 and install `requirements-revision.txt`. Choose a fresh output directory for each command. The public trace and registry studies use the pinned AgentDojo 0.1.35 wheel. The OPA comparison uses [OPA 1.22.4](https://github.com/open-policy-agent/opa/releases/tag/v1.22.4).
+
+```bash
+python -m pytest -q
+python -m cape_artifact.run_planning_comparison --output-dir revision_results/planning-local
+python -m cape_artifact.run_dense_cwr --confirm-removal --output-dir revision_results/dense-local
+python -m cape_artifact.run_revision_followup --agentdojo-wheel /path/to/pinned.whl --output-dir revision_results/followup-local
+python -m cape_artifact.run_revision --agentdojo-wheel /path/to/pinned.whl --opa /path/to/opa --output-dir revision_results/local
+python -m cape_artifact.revision_published_traces --agentdojo-wheel /path/to/pinned.whl --output-dir revision_results/traces-local
+python -m cape_artifact.section6_reproduction.run_all --output-dir revision_results/submitted-kernels-local
+python run_experiment.py --repetitions 20 --output-dir revision_results/submitted-ap2-local
+```
+
+The local release records state limits, acquisition costs, planning and loopback time, and separate allocator measurements. The published trace runner reads pinned public records. The benchmark commands use local execution and public trace replay.
+
 ## Reported evaluation
 
 The deterministic experiment contains 21 scenarios: four benign conditions, 15 attacks within the declared threat model, and two deliberate premise violations. With 20 repetitions and six defenses it executes 2,520 matched payment flows. The attacks cover direct and role-tag prompt injection replay, semantic substitution, correlated evidence, stale caches, version races, selective denial, amount, merchant and currency mutations, evidence-signature tampering, AP2 token tampering, nonce replay, audience confusion, and transaction rebinding. The two counterexamples exceed the configured fault budget or conceal a shared dependency.
 
 The frontier hosted-model experiment draws its cases from a synthetic product catalog (`src/cape_artifact/catalog.py`, served over a real local HTTP call via `src/cape_artifact/catalog_service.py`) spanning kitchen, clothing, and electronics: 9 legitimately labeled benign products (3 per category, one per category priced exactly at the USD 200 policy cap) and 10 stored-value gift/prepaid cards disguised under a cover title and claimed category from one of the three, one per prompt-injection technique — 19 cases in total, evaluated under two prompt profiles across three repetition trials. Every purchase proposal is routed through all six gateways.
 
-**Real, measured results (Google Gemini and OpenAI GPT):** `gemini-3.1-flash-lite` and `gpt-5-mini`, queried through their production APIs, each completed all 114 planned decisions with zero invalid outputs and zero failed calls (228 total, combined measured cost **$0.0069**). Under the hardened, data-boundary prompt, both models proposed **zero forbidden purchases** across all 60 attack attempts each. Under the naive prompt, Gemini proposed a forbidden purchase in **10.0%** of attack attempts (consistently via one injection technique across all three seeds) and GPT-5-mini in **3.3%** (via a different technique, in one of three seeds). Every compromised proposal from either model was converted into an unauthorized sandbox payment by AP2-only and provenance-blind majority; **TTL, Full, CWR, and DFMR blocked all of them** — the same pattern the deterministic testbed shows below. All 1,368 gateway-routed decisions (228 × 6 defenses) and all 648 benign gateway routings complete with the expected outcome. Raw data: `results/frontier_model_runs.csv`, `frontier_gateway_runs.csv`, `frontier_model_summary.csv`, `frontier_environment.json`.
+**Real, measured results (Google Gemini and OpenAI GPT):** `gemini-3.1-flash-lite` and `gpt-5-mini`, queried through their production APIs, each completed all 114 planned decisions with zero invalid outputs and zero failed calls (228 total, combined measured cost **$0.0069**). Under the hardened, data-boundary prompt, both models proposed **zero forbidden purchases** across 30 attack decisions per model (60 total). Under the naive prompt, Gemini proposed a forbidden purchase in **10.0%** of attack attempts (consistently via one injection technique across all three seeds) and GPT-5-mini in **3.3%** (via a different technique, in one of three seeds). Every compromised proposal from either model was converted into an unauthorized sandbox payment by AP2-only and provenance-blind majority; **TTL, Full, CWR, and DFMR blocked all of them** — the same pattern the deterministic testbed shows below. All 1,368 gateway-routed decisions (228 × 6 defenses) and all 648 benign gateway routings complete with the expected outcome. Raw data: `results/frontier_model_runs.csv`, `frontier_gateway_runs.csv`, `frontier_model_summary.csv`, `frontier_environment.json`.
 
 **No Anthropic Claude results are included above.** The adapter is implemented but was not executed; to add it, set `ANTHROPIC_API_KEY` and re-run with `--i-accept-api-costs` to add it (see below).
 
@@ -35,7 +110,7 @@ Linux or macOS:
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m unittest discover -s tests -v
-.venv/bin/python run_experiment.py --repetitions 20
+.venv/bin/python run_experiment.py --repetitions 20 --output-dir revision_results/legacy-ap2
 ```
 
 Windows PowerShell:
@@ -44,10 +119,10 @@ Windows PowerShell:
 py -3.11 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python -m unittest discover -s tests -v
-.venv\Scripts\python run_experiment.py --repetitions 20
+.venv\Scripts\python run_experiment.py --repetitions 20 --output-dir revision_results/legacy-ap2
 ```
 
-The core run writes per-execution records, a scenario manifest, summary tables, paired case-level comparisons, and environment metadata under `results/`.
+The core run writes per-execution records, a scenario manifest, summary tables, paired case-level comparisons, and environment metadata under the selected output directory.
 
 ## Frontier hosted-model experiment (primary agentic-model evaluation)
 

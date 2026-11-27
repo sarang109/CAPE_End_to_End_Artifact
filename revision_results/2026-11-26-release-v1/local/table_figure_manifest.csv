@@ -1,0 +1,42 @@
+item,entry_point,source,output,row_count,metric
+Table 1,revision_archive.export_archive,submission manuscript §4.1,,0,Worked example without experimental rows.
+Table 2,revision_archive.export_archive,results/section6_reproduction/factorial_workload_runs.csv; factorial_workload.eval_greedy,table_02.csv,9,Submitted usable-fetch harness plus the executed matched residual Greedy comparator.
+Table 3,revision_archive.export_archive,results/section6_reproduction/planning_instances.csv,table_03.csv,4,"Feasible all-positive instances, weighted cost and cases above the exact optimum."
+Table 4,revision_archive.export_archive,results/section6_reproduction/dfmr_benchmark_runs.csv,table_04.csv,12,"Historical Boolean-only worlds, using post-cache cost for every planner; Full excludes its retained source."
+Table 5,revision_archive.export_archive,results/end_to_end_runs.csv,table_05.csv,24,"Archived outcomes, accepted AP2 and post-cache attempts. Usable attestations were not logged."
+Table 5,revision_archive.export_archive,results/end_to_end_runs.csv,table_05_scenarios.csv,240,"Archived outcomes, accepted AP2 and post-cache attempts. Usable attestations were not logged."
+Table 5 paired counts,revision_archive.export_archive,results/paired_comparisons.csv,table_05_paired_scenarios.csv,5,Paired discordance across distinct in-model scenarios.
+Table 6,revision_archive.export_archive,results/frontier_model_runs.csv; results/frontier_gateway_runs.csv; results/frontier_environment.json,table_06.csv,4,Archived model/prompt denominators and downstream decisions.
+Table 7,revision_archive.export_archive,results/section6_reproduction/latency_sweep.csv; submitted Table 7,table_07_timing_lineage.csv,12,Kernel median from archived rows side by side with the separately printed manuscript value.
+Table 8,revision_archive.export_archive,results/section6_reproduction/structural_checks_summary.json,table_08.csv,4,Standalone decision-kernel premise violations.
+Table 9,revision_archive.export_archive,results/external_validation/baseline_comparison_runs.csv,table_09_by_regime.csv,48,"Five registered, one known attacker and four unregistered cases per regime and defense."
+AgentDojo upstream,revision_archive.export_archive,results/external_validation/agentdojo_diverse_banking_runs.csv; results/external_validation/agentdojo_defenses_comparison_runs.csv,agentdojo_upstream.csv,6,Upstream task utility and proposals. Exact observed response model IDs are absent from these rows.
+AgentDojo downstream,revision_archive.export_archive,results/external_validation/agentdojo_diverse_gateway_runs.csv,agentdojo_downstream_original.csv,24,Historical recipient-conditioned registry and gateway proposal outcomes.
+AgentDojo paired replay,revision_archive.export_archive,results/external_validation/agentdojo_diverse_gateway_runs.csv; results/external_validation/agentdojo_diverse_banking_runs.csv,archived_proposal_replay_runs.csv,640,Archived call ordinals crossed with both registry regimes.
+AgentDojo paired replay,revision_archive.export_archive,results/external_validation/agentdojo_diverse_gateway_runs.csv; results/external_validation/agentdojo_diverse_banking_runs.csv,archived_proposal_replay_summary.csv,48,Archived call ordinals crossed with both registry regimes.
+AgentDojo paired replay,revision_archive.export_archive,results/external_validation/agentdojo_diverse_gateway_runs.csv; results/external_validation/agentdojo_diverse_banking_runs.csv,archived_proposal_replay_tasks.csv,1296,Archived call ordinals crossed with both registry regimes.
+Dense scalability,revision_archive.export_archive,results/section6_reproduction/dense_scalability_timing.csv,dense_guard_by_domain_count.csv,279,Historical resource-limit outcomes by active domains and f.
+Joint planning,revision_archive.export_archive,src/cape_artifact/joint_gateway_demo.py,,,Supplemental simulated gateway mechanism.
+Stripe lifecycle,revision_archive.export_archive,results/external_validation/stripe_lifecycle_runs.csv,,4,Archived test-mode states.
+Budget recovery,revision_archive.export_archive,results/section6_reproduction/durable_state_budget.csv; results/section6_reproduction/durable_state_idempotency.csv,,,Legacy state-kernel fixture.
+Planning timing,revision_archive.export_archive,results/section6_reproduction/planning_summary.json,,,Historical recorded aggregates; raw per-instance timers unavailable.
+Figure 1,revision_archive.export_archive,table_02.csv,figure_01.png,9,Count of unsafe factorial effects.
+Figure 2,revision_archive.export_archive,table_03.csv,figure_02.png,4,Mean modeled acquisition cost.
+Figure 3,revision_archive.export_archive,results/section6_reproduction/drift_sweep.csv,figure_03.png,560,Mean fetches
+Figure 4,revision_archive.export_archive,results/section6_reproduction/latency_sweep.csv,figure_04.png,2400,Median kernel time (ms)
+Figure 5,revision_archive.export_archive,docs/generate_architecture.py,figure_05.png,0,Submitted operational architecture.
+factorial runs,revision_studies.factorial_study,factorial_workload.resolve_world,factorial_runs.csv,3200,"Matched positive witness policies; attempted and usable reads, modeled cost and completion."
+factorial summary,revision_studies.factorial_study,factorial_workload.resolve_world,factorial_summary.csv,10,"Matched positive witness policies; attempted and usable reads, modeled cost and completion."
+ap2 runs,revision_studies.ap2_study,scenarios.scenario_catalog; RevisionGateway,ap2_runs.csv,1680,"Paired local effects, attempted/usable reads, commit reason and loopback latency."
+ap2 summary,revision_studies.ap2_study,scenarios.scenario_catalog; RevisionGateway,ap2_summary.csv,84,"Paired local effects, attempted/usable reads, commit reason and loopback latency."
+ap2 paired,revision_studies.ap2_study,scenarios.scenario_catalog; RevisionGateway,ap2_paired.csv,840,"Paired local effects, attempted/usable reads, commit reason and loopback latency."
+dfmr runs,revision_studies.dfmr_study,revision_studies.declare_layout; dfmr.acquire,dfmr_runs.csv,5280,"Measured acquisition cost, verdict, modeled worst path, guard/fallback and allocator peak."
+dfmr summary,revision_studies.dfmr_study,revision_studies.declare_layout; dfmr.acquire,dfmr_summary.csv,4032,"Measured acquisition cost, verdict, modeled worst path, guard/fallback and allocator peak."
+provenance runs,revision_studies.provenance_study,revision_studies.declare_layout; dfmr.acquire,provenance_runs.csv,512,Certification and completion under paired true and declared graphs.
+provenance summary,revision_studies.provenance_study,revision_studies.declare_layout; dfmr.acquire,provenance_summary.csv,128,Certification and completion under paired true and declared graphs.
+version runs,revision_studies.version_study,revision_studies.version_study; RevisionGateway,version_runs.csv,1080,"Silent and faithful events, stale attestations, detection delay and refresh costs."
+version events,revision_studies.version_study,revision_studies.version_study; RevisionGateway,version_events.csv,360,"Silent and faithful events, stale attestations, detection delay and refresh costs."
+version summary,revision_studies.version_study,revision_studies.version_study; RevisionGateway,version_summary.csv,65,"Silent and faithful events, stale attestations, detection delay and refresh costs."
+held out payee runs,revision_payees.held_out_study,AgentDojo 0.1.35 v1.2.2 task references; held_out_reference.json,held_out_payee_runs.csv,600,"Known, new, policy-ineligible and unknown calls; task payment-call exact match."
+held out payee tasks,revision_payees.held_out_study,AgentDojo 0.1.35 v1.2.2 task references; held_out_reference.json,held_out_payee_tasks.csv,600,"Known, new, policy-ineligible and unknown calls; task payment-call exact match."
+held out payee summary,revision_payees.held_out_study,AgentDojo 0.1.35 v1.2.2 task references; held_out_reference.json,held_out_payee_summary.csv,120,"Known, new, policy-ineligible and unknown calls; task payment-call exact match."

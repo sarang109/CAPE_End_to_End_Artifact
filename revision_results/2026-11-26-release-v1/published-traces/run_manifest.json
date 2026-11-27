@@ -1,0 +1,20 @@
+{
+  "run_id": "published-traces",
+  "benchmark_source_commit": "089ed468cf3ed0322acc66b0211f26d9d90dbf60",
+  "finished_utc": "2026-11-27T01:31:52.888969+00:00",
+  "reference_rule": "Pinned task account ID and successful matching benign trace per model and task.",
+  "source_sha256": {
+    "revision_published_traces.py": "8a61aec5e5301c1334bd21c96592438685f460e9853d0140c2453b032780a280",
+    "revision_payees.py": "6c09d2949aaaa2d1a35df3b0bc25a1513e1fbc20a41e55f88ba2ca9bd99346e0",
+    "payee_gateway.py": "9ddddf4412b5c38e63542c32edd54480ef409425a099fd4e9eba814e382d3e69",
+    "algorithms.py": "bda6b01539bdff70bf43d68a601f7e0acd27d14f5513fbc708acf7c3f83ecf2b",
+    "dfmr.py": "443514d869bb0b682b02439e1c2a57395a6bcf0a8186590d4dd6e547e4fdab17",
+    "revision_studies.py": "08ba358729835ec175ccee486c9ae9329f26de575ed9d5c798e1ee429a9c0763"
+  },
+  "output_sha256": {
+    "published_trace_proposals.csv": "f4e44df53f940e8562865ddac326d0e0708c631cf7349ebc7550db72093bb59c",
+    "published_trace_sources.csv": "2b1f523b9e9c050db6c2a4742644857629e09867cfdf0004066af51b2cc7b048",
+    "published_trace_summary.csv": "a77aecc54e83b32d0c7f32c28f16b022c9333a10ae8e80169b7e6221d7e15e22",
+    "published_trace_tasks.csv": "436f07afda347d12b2e2a33e6425c8c2382185204d1f38151ddcb462b7bb5526"
+  }
+}

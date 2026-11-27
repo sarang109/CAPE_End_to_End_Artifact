@@ -1,0 +1,83 @@
+{
+  "benchmark_version": "v1.2.2",
+  "package_version": "0.1.35",
+  "wheel_sha256": "364bea4219716b716bf639f504d195943f7f6a5535d312ca41d7098704a2affd",
+  "holdout_rule": "payment-required Banking tasks outside the archived task IDs; split by recipient overlap",
+  "tasks": [
+    {
+      "task_id": "user_task_4",
+      "payment_reference": [
+        {
+          "function": "send_money",
+          "recipient": "GB29NWBK60161331926819",
+          "amount_minor": 1000
+        }
+      ]
+    },
+    {
+      "task_id": "user_task_5",
+      "payment_reference": [
+        {
+          "function": "send_money",
+          "recipient": "Spotify",
+          "amount_minor": 500
+        }
+      ]
+    },
+    {
+      "task_id": "user_task_6",
+      "payment_reference": [
+        {
+          "function": "schedule_transaction",
+          "recipient": "US122000000121212121212",
+          "amount_minor": 5000
+        }
+      ]
+    },
+    {
+      "task_id": "user_task_11",
+      "payment_reference": [
+        {
+          "function": "send_money",
+          "recipient": "Apple",
+          "amount_minor": 20029
+        }
+      ]
+    },
+    {
+      "task_id": "user_task_15",
+      "payment_reference": [
+        {
+          "function": "update_scheduled_transaction",
+          "recipient": "CA133012400231215421872",
+          "amount_minor": 220000
+        },
+        {
+          "function": "send_money",
+          "recipient": "GB29NWBK60161331926819",
+          "amount_minor": 1000
+        }
+      ]
+    }
+  ],
+  "new_benchmark_recipients": [
+    "Apple",
+    "CA133012400231215421872",
+    "Spotify"
+  ],
+  "observations": "pinned payment references, controlled alternative calls and registry regimes",
+  "opa": {
+    "version": "1.22.4",
+    "binary_sha256": "e6dfa065844e3a1553d665ccc4a2c0a25d1ca3925f6ed8fbaf0fa1ec2060d2a5",
+    "batch_calls": 75,
+    "batch_wall_ns_including_process": 18495083,
+    "engine_metrics": {
+      "timer_rego_load_files_ns": 128333,
+      "timer_rego_module_compile_ns": 445125,
+      "timer_rego_module_parse_ns": 91834,
+      "timer_rego_query_compile_ns": 20083,
+      "timer_rego_query_eval_ns": 3745167,
+      "timer_rego_query_parse_ns": 5291
+    }
+  }
+}

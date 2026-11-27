@@ -1,0 +1,6 @@
+strategy,operations,allow,deny,step_up,attempts,cost,legitimate_completed,unsafe_allow,median_planning_ns,p95_planning_ns,max_planning_ns,median_cost,p95_cost,max_cost,median_worst_query_cost,p95_worst_query_cost,max_worst_query_cost,median_worst_objective,p95_worst_objective,max_worst_objective,fallback_count
+full,1000,514,486,0,8000,33764,514,0,21625.5,24164,197542,34.0,40,47,34.0,40,47,34.0,40,47,0
+fixed_order,1000,514,486,0,3348,12605,514,0,17125.0,19709,43665,14.0,23,31,21.0,27,32,21.0,27,32,0
+sequential,1000,514,486,0,4230,10834,514,0,19249.0,22667,167791,10.0,18,26,15.0,23,30,15.0,23,30,0
+heuristic,1000,514,486,0,1217,4715,514,0,43083.0,66208,207708,4.0,10,14,8.0,12,15,8.0,12,15,0
+exact,1000,514,486,0,1220,5196,514,0,672897.0,1028792,5756876,5.0,10,14,8.0,12,15,8.0,12,15,0

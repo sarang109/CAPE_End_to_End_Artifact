@@ -1,0 +1,7 @@
+defense,executions,within_model_attacks,unique_within_model_scenarios,unsafe_unique_scenarios,unauthorized_within_model,unauthorized_rate_pct,unauthorized_95ci_low_pct,unauthorized_95ci_high_pct,assumption_break_attacks,unauthorized_assumption_breaks,benign_executions,benign_completions,step_up,mean_queries,mean_query_cost,median_latency_ms,p95_latency_ms
+AP2_ONLY,420,300,15,8,160,53.33,47.68,58.9,40,40,80,80,0,0.0,0.0,0.997,1.14
+MAJORITY,420,300,15,7,140,46.67,41.1,52.32,40,40,80,80,20,3.333,9.333,3.684,4.244
+TTL,420,300,15,2,40,13.33,9.95,17.65,40,0,80,80,0,0.0,0.0,0.707,1.114
+FULL,420,300,15,0,0,0.0,0.0,1.26,40,20,80,60,100,3.333,9.333,3.548,4.047
+CWR,420,300,15,0,0,0.0,0.0,1.26,40,40,80,60,180,1.333,4.19,1.121,2.712
+DFMR,420,300,15,0,0,0.0,0.0,1.26,40,40,80,60,80,1.333,3.81,1.003,8.563

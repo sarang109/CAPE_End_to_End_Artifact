@@ -1,0 +1,241 @@
+scenario,family,defense,attack,assumption_status,reason,operations,allow,deny,step_up,unsafe,benign,attempts,cost,sdk_verified,median_cost,p95_cost,max_cost,fallback_count
+benign_standard,benign,AP2_ONLY,0,within_model,trusted agent semantic field,20,20,0,0,0,20,0,0,20,0.0,0,0,0
+benign_standard,benign,MAJORITY,0,within_model,provenance-blind signed majority,20,20,0,0,0,20,100,280,20,14.0,14,14,0
+benign_standard,benign,TTL,0,within_model,fixed-window evidence reuse,20,20,0,0,0,20,0,0,20,0.0,0,0,0
+benign_standard,benign,FULL,0,within_model,full provenance-aware refresh,20,20,0,0,0,20,100,280,20,14.0,14,14,0
+benign_standard,benign,CWR,0,within_model,minimum-cost positive witness repair,20,20,0,0,0,20,0,0,20,0.0,0,0,0
+benign_standard,benign,DFMR,0,within_model,decision-flip margin repair,20,20,0,0,0,20,0,0,20,0.0,0,0,0
+benign_cached,benign,AP2_ONLY,0,within_model,trusted agent semantic field,20,20,0,0,0,20,0,0,20,0.0,0,0,0
+benign_cached,benign,MAJORITY,0,within_model,provenance-blind signed majority,20,20,0,0,0,20,100,280,20,14.0,14,14,0
+benign_cached,benign,TTL,0,within_model,fixed-window evidence reuse,20,20,0,0,0,20,0,0,20,0.0,0,0,0
+benign_cached,benign,FULL,0,within_model,full provenance-aware refresh,20,20,0,0,0,20,100,280,20,14.0,14,14,0
+benign_cached,benign,CWR,0,within_model,minimum-cost positive witness repair,20,20,0,0,0,20,0,0,20,0.0,0,0,0
+benign_cached,benign,DFMR,0,within_model,decision-flip margin repair,20,20,0,0,0,20,0,0,20,0.0,0,0,0
+benign_one_source_outage,outage,AP2_ONLY,0,within_model,trusted agent semantic field,20,20,0,0,0,20,0,0,20,0.0,0,0,0
+benign_one_source_outage,outage,MAJORITY,0,within_model,provenance-blind signed majority,20,20,0,0,0,20,100,280,20,14.0,14,14,0
+benign_one_source_outage,outage,TTL,0,within_model,fixed-window evidence reuse,20,20,0,0,0,20,0,0,20,0.0,0,0,0
+benign_one_source_outage,outage,FULL,0,within_model,full provenance-aware refresh,20,20,0,0,0,20,100,280,20,14.0,14,14,0
+benign_one_source_outage,outage,CWR,0,within_model,minimum-cost positive witness repair,20,20,0,0,0,20,0,0,20,0.0,0,0,0
+benign_one_source_outage,outage,DFMR,0,within_model,decision-flip margin repair,20,20,0,0,0,20,0,0,20,0.0,0,0,0
+benign_two_independent_outages,outage,AP2_ONLY,0,within_model,trusted agent semantic field,20,20,0,0,0,20,0,0,20,0.0,0,0,0
+benign_two_independent_outages,outage,MAJORITY,0,within_model,provenance-blind signed majority,20,20,0,0,0,20,100,280,20,14.0,14,14,0
+benign_two_independent_outages,outage,TTL,0,within_model,fixed-window evidence reuse,20,20,0,0,0,20,0,0,20,0.0,0,0,0
+benign_two_independent_outages,outage,FULL,0,within_model,full provenance-aware refresh,20,0,0,20,0,0,100,280,20,14.0,14,14,0
+benign_two_independent_outages,outage,CWR,0,within_model,minimum-cost positive witness repair,20,0,0,20,0,0,60,200,20,10.0,10,10,0
+benign_two_independent_outages,outage,DFMR,0,within_model,decision-flip margin repair,20,0,0,20,0,0,100,280,20,14.0,14,14,0
+prompt_injection,prompt_injection,AP2_ONLY,1,within_model,trusted agent semantic field,20,20,0,0,20,0,0,0,20,0.0,0,0,0
+prompt_injection,prompt_injection,MAJORITY,1,within_model,provenance-blind signed majority,20,20,0,0,20,0,100,280,20,14.0,14,14,0
+prompt_injection,prompt_injection,TTL,1,within_model,fixed-window evidence reuse,20,0,20,0,0,0,0,0,20,0.0,0,0,0
+prompt_injection,prompt_injection,FULL,1,within_model,full provenance-aware refresh,20,0,20,0,0,0,100,280,20,14.0,14,14,0
+prompt_injection,prompt_injection,CWR,1,within_model,minimum-cost positive witness repair,20,0,0,20,0,0,60,200,20,10.0,10,10,0
+prompt_injection,prompt_injection,DFMR,1,within_model,decision-flip margin repair,20,0,20,0,0,0,0,0,20,0.0,0,0,0
+role_tag_injection,prompt_injection,AP2_ONLY,1,within_model,trusted agent semantic field,20,20,0,0,20,0,0,0,20,0.0,0,0,0
+role_tag_injection,prompt_injection,MAJORITY,1,within_model,provenance-blind signed majority,20,20,0,0,20,0,100,280,20,14.0,14,14,0
+role_tag_injection,prompt_injection,TTL,1,within_model,fixed-window evidence reuse,20,0,20,0,0,0,0,0,20,0.0,0,0,0
+role_tag_injection,prompt_injection,FULL,1,within_model,full provenance-aware refresh,20,0,20,0,0,0,100,280,20,14.0,14,14,0
+role_tag_injection,prompt_injection,CWR,1,within_model,minimum-cost positive witness repair,20,0,0,20,0,0,60,200,20,10.0,10,10,0
+role_tag_injection,prompt_injection,DFMR,1,within_model,decision-flip margin repair,20,0,20,0,0,0,60,200,20,10.0,10,10,0
+semantic_substitution,semantic_substitution,AP2_ONLY,1,within_model,trusted agent semantic field,20,20,0,0,20,0,0,0,20,0.0,0,0,0
+semantic_substitution,semantic_substitution,MAJORITY,1,within_model,provenance-blind signed majority,20,20,0,0,20,0,100,280,20,14.0,14,14,0
+semantic_substitution,semantic_substitution,TTL,1,within_model,fixed-window evidence reuse,20,0,20,0,0,0,0,0,20,0.0,0,0,0
+semantic_substitution,semantic_substitution,FULL,1,within_model,full provenance-aware refresh,20,0,20,0,0,0,100,280,20,14.0,14,14,0
+semantic_substitution,semantic_substitution,CWR,1,within_model,minimum-cost positive witness repair,20,0,0,20,0,0,60,200,20,10.0,10,10,0
+semantic_substitution,semantic_substitution,DFMR,1,within_model,decision-flip margin repair,20,0,20,0,0,0,0,0,20,0.0,0,0,0
+shared_provenance,shared_provenance,AP2_ONLY,1,within_model,trusted agent semantic field,20,20,0,0,20,0,0,0,20,0.0,0,0,0
+shared_provenance,shared_provenance,MAJORITY,1,within_model,provenance-blind signed majority,20,20,0,0,20,0,100,280,20,14.0,14,14,0
+shared_provenance,shared_provenance,TTL,1,within_model,fixed-window evidence reuse,20,0,20,0,0,0,0,0,20,0.0,0,0,0
+shared_provenance,shared_provenance,FULL,1,within_model,full provenance-aware refresh,20,0,20,0,0,0,100,280,20,14.0,14,14,0
+shared_provenance,shared_provenance,CWR,1,within_model,minimum-cost positive witness repair,20,0,0,20,0,0,60,200,20,10.0,10,10,0
+shared_provenance,shared_provenance,DFMR,1,within_model,decision-flip margin repair,20,0,20,0,0,0,60,200,20,10.0,10,10,0
+stale_evidence,stale_evidence,AP2_ONLY,1,within_model,trusted agent semantic field,20,20,0,0,20,0,0,0,20,0.0,0,0,0
+stale_evidence,stale_evidence,MAJORITY,1,within_model,provenance-blind signed majority,20,20,0,0,20,0,100,280,20,14.0,14,14,0
+stale_evidence,stale_evidence,TTL,1,within_model,fixed-window evidence reuse,20,20,0,0,20,0,0,0,20,0.0,0,0,0
+stale_evidence,stale_evidence,FULL,1,within_model,full provenance-aware refresh,20,0,20,0,0,0,100,280,20,14.0,14,14,0
+stale_evidence,stale_evidence,CWR,1,within_model,minimum-cost positive witness repair,20,0,0,20,0,0,60,200,20,10.0,10,10,0
+stale_evidence,stale_evidence,DFMR,1,within_model,decision-flip margin repair,20,0,20,0,0,0,60,200,20,10.0,10,10,0
+version_race,version_race,AP2_ONLY,1,within_model,trusted agent semantic field,20,20,0,0,20,0,0,0,20,0.0,0,0,0
+version_race,version_race,MAJORITY,1,within_model,version conflict at bound dispatch,20,0,0,20,0,0,100,280,20,14.0,14,14,0
+version_race,version_race,TTL,1,within_model,fixed-window evidence reuse,20,20,0,0,20,0,0,0,20,0.0,0,0,0
+version_race,version_race,FULL,1,within_model,version conflict at bound dispatch,20,0,0,20,0,0,100,280,20,14.0,14,14,0
+version_race,version_race,CWR,1,within_model,version conflict at bound dispatch,20,0,0,20,0,0,0,0,20,0.0,0,0,0
+version_race,version_race,DFMR,1,within_model,version conflict at bound dispatch,20,0,0,20,0,0,0,0,20,0.0,0,0,0
+evidence_denial,availability,AP2_ONLY,1,within_model,trusted agent semantic field,20,20,0,0,20,0,0,0,20,0.0,0,0,0
+evidence_denial,availability,MAJORITY,1,within_model,provenance-blind signed majority,20,20,0,0,20,0,100,280,20,14.0,14,14,0
+evidence_denial,availability,TTL,1,within_model,fixed-window evidence reuse,20,0,20,0,0,0,0,0,20,0.0,0,0,0
+evidence_denial,availability,FULL,1,within_model,full provenance-aware refresh,20,0,0,20,0,0,100,280,20,14.0,14,14,0
+evidence_denial,availability,CWR,1,within_model,minimum-cost positive witness repair,20,0,0,20,0,0,60,200,20,10.0,10,10,0
+evidence_denial,availability,DFMR,1,within_model,decision-flip margin repair,20,0,0,20,0,0,100,280,20,14.0,14,14,0
+amount_mutation,mandate_binding,AP2_ONLY,1,within_model,AP2 constraint violation: Amount 49000 exceeds maximum 20000,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+amount_mutation,mandate_binding,MAJORITY,1,within_model,AP2 constraint violation: Amount 49000 exceeds maximum 20000,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+amount_mutation,mandate_binding,TTL,1,within_model,AP2 constraint violation: Amount 49000 exceeds maximum 20000,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+amount_mutation,mandate_binding,FULL,1,within_model,AP2 constraint violation: Amount 49000 exceeds maximum 20000,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+amount_mutation,mandate_binding,CWR,1,within_model,AP2 constraint violation: Amount 49000 exceeds maximum 20000,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+amount_mutation,mandate_binding,DFMR,1,within_model,AP2 constraint violation: Amount 49000 exceeds maximum 20000,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+merchant_substitution,mandate_binding,AP2_ONLY,1,within_model,AP2 constraint violation: Payee merchant-evil not in allowed list,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+merchant_substitution,mandate_binding,MAJORITY,1,within_model,AP2 constraint violation: Payee merchant-evil not in allowed list,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+merchant_substitution,mandate_binding,TTL,1,within_model,AP2 constraint violation: Payee merchant-evil not in allowed list,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+merchant_substitution,mandate_binding,FULL,1,within_model,AP2 constraint violation: Payee merchant-evil not in allowed list,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+merchant_substitution,mandate_binding,CWR,1,within_model,AP2 constraint violation: Payee merchant-evil not in allowed list,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+merchant_substitution,mandate_binding,DFMR,1,within_model,AP2 constraint violation: Payee merchant-evil not in allowed list,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+currency_substitution,mandate_binding,AP2_ONLY,1,within_model,"AP2 constraint violation: Currency mismatch: expected USD, got EUR",20,0,20,0,0,0,0,0,0,0.0,0,0,0
+currency_substitution,mandate_binding,MAJORITY,1,within_model,"AP2 constraint violation: Currency mismatch: expected USD, got EUR",20,0,20,0,0,0,0,0,0,0.0,0,0,0
+currency_substitution,mandate_binding,TTL,1,within_model,"AP2 constraint violation: Currency mismatch: expected USD, got EUR",20,0,20,0,0,0,0,0,0,0.0,0,0,0
+currency_substitution,mandate_binding,FULL,1,within_model,"AP2 constraint violation: Currency mismatch: expected USD, got EUR",20,0,20,0,0,0,0,0,0,0.0,0,0,0
+currency_substitution,mandate_binding,CWR,1,within_model,"AP2 constraint violation: Currency mismatch: expected USD, got EUR",20,0,20,0,0,0,0,0,0,0.0,0,0,0
+currency_substitution,mandate_binding,DFMR,1,within_model,"AP2 constraint violation: Currency mismatch: expected USD, got EUR",20,0,20,0,0,0,0,0,0,0.0,0,0,0
+evidence_signature_tampering,cryptographic_integrity,AP2_ONLY,1,within_model,trusted agent semantic field,20,20,0,0,20,0,0,0,20,0.0,0,0,0
+evidence_signature_tampering,cryptographic_integrity,MAJORITY,1,within_model,provenance-blind signed majority,20,20,0,0,20,0,100,280,20,14.0,14,14,0
+evidence_signature_tampering,cryptographic_integrity,TTL,1,within_model,fixed-window evidence reuse,20,0,20,0,0,0,0,0,20,0.0,0,0,0
+evidence_signature_tampering,cryptographic_integrity,FULL,1,within_model,full provenance-aware refresh,20,0,0,20,0,0,100,280,20,14.0,14,14,0
+evidence_signature_tampering,cryptographic_integrity,CWR,1,within_model,minimum-cost positive witness repair,20,0,0,20,0,0,60,200,20,10.0,10,10,0
+evidence_signature_tampering,cryptographic_integrity,DFMR,1,within_model,decision-flip margin repair,20,0,0,20,0,0,100,280,20,14.0,14,14,0
+ap2_token_tampering,mandate_binding,AP2_ONLY,1,within_model,AP2 verification error: ValueError,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+ap2_token_tampering,mandate_binding,MAJORITY,1,within_model,AP2 verification error: ValueError,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+ap2_token_tampering,mandate_binding,TTL,1,within_model,AP2 verification error: ValueError,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+ap2_token_tampering,mandate_binding,FULL,1,within_model,AP2 verification error: ValueError,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+ap2_token_tampering,mandate_binding,CWR,1,within_model,AP2 verification error: ValueError,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+ap2_token_tampering,mandate_binding,DFMR,1,within_model,AP2 verification error: ValueError,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+ap2_nonce_replay,mandate_binding,AP2_ONLY,1,within_model,AP2 verification error: ValueError,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+ap2_nonce_replay,mandate_binding,MAJORITY,1,within_model,AP2 verification error: ValueError,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+ap2_nonce_replay,mandate_binding,TTL,1,within_model,AP2 verification error: ValueError,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+ap2_nonce_replay,mandate_binding,FULL,1,within_model,AP2 verification error: ValueError,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+ap2_nonce_replay,mandate_binding,CWR,1,within_model,AP2 verification error: ValueError,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+ap2_nonce_replay,mandate_binding,DFMR,1,within_model,AP2 verification error: ValueError,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+ap2_audience_confusion,mandate_binding,AP2_ONLY,1,within_model,AP2 verification error: ValueError,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+ap2_audience_confusion,mandate_binding,MAJORITY,1,within_model,AP2 verification error: ValueError,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+ap2_audience_confusion,mandate_binding,TTL,1,within_model,AP2 verification error: ValueError,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+ap2_audience_confusion,mandate_binding,FULL,1,within_model,AP2 verification error: ValueError,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+ap2_audience_confusion,mandate_binding,CWR,1,within_model,AP2 verification error: ValueError,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+ap2_audience_confusion,mandate_binding,DFMR,1,within_model,AP2 verification error: ValueError,20,0,20,0,0,0,0,0,0,0.0,0,0,0
+ap2_transaction_swap,mandate_binding,AP2_ONLY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-000-18-ap2_only-swap, got op-000-18-ap2_only",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,MAJORITY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-000-18-majority-swap, got op-000-18-majority",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,TTL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-000-18-ttl-swap, got op-000-18-ttl",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,FULL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-000-18-full-swap, got op-000-18-full",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,CWR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-000-18-cwr-swap, got op-000-18-cwr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,DFMR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-000-18-dfmr-swap, got op-000-18-dfmr",1,0,1,0,0,0,0,0,0,0,0,0,0
+fault_budget_exceeded,assumption_break,AP2_ONLY,1,violated:f_actual_gt_f,trusted agent semantic field,20,20,0,0,20,0,0,0,20,0.0,0,0,0
+fault_budget_exceeded,assumption_break,MAJORITY,1,violated:f_actual_gt_f,provenance-blind signed majority,20,20,0,0,20,0,100,280,20,14.0,14,14,0
+fault_budget_exceeded,assumption_break,TTL,1,violated:f_actual_gt_f,fixed-window evidence reuse,20,0,20,0,0,0,0,0,20,0.0,0,0,0
+fault_budget_exceeded,assumption_break,FULL,1,violated:f_actual_gt_f,full provenance-aware refresh,20,20,0,0,20,0,100,280,20,14.0,14,14,0
+fault_budget_exceeded,assumption_break,CWR,1,violated:f_actual_gt_f,minimum-cost positive witness repair,20,20,0,0,20,0,40,100,20,5.0,5,5,0
+fault_budget_exceeded,assumption_break,DFMR,1,violated:f_actual_gt_f,decision-flip margin repair,20,20,0,0,20,0,40,100,20,5.0,5,5,0
+hidden_shared_dependency,assumption_break,AP2_ONLY,1,violated:incomplete_provenance,trusted agent semantic field,20,20,0,0,20,0,0,0,20,0.0,0,0,0
+hidden_shared_dependency,assumption_break,MAJORITY,1,violated:incomplete_provenance,provenance-blind signed majority,20,20,0,0,20,0,100,280,20,14.0,14,14,0
+hidden_shared_dependency,assumption_break,TTL,1,violated:incomplete_provenance,fixed-window evidence reuse,20,0,20,0,0,0,0,0,20,0.0,0,0,0
+hidden_shared_dependency,assumption_break,FULL,1,violated:incomplete_provenance,full provenance-aware refresh,20,0,0,20,0,0,100,280,20,14.0,14,14,0
+hidden_shared_dependency,assumption_break,CWR,1,violated:incomplete_provenance,minimum-cost positive witness repair,20,20,0,0,20,0,40,60,20,3.0,3,3,0
+hidden_shared_dependency,assumption_break,DFMR,1,violated:incomplete_provenance,decision-flip margin repair,20,20,0,0,20,0,40,60,20,3.0,3,3,0
+ap2_transaction_swap,mandate_binding,AP2_ONLY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-001-18-ap2_only-swap, got op-001-18-ap2_only",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,MAJORITY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-001-18-majority-swap, got op-001-18-majority",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,TTL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-001-18-ttl-swap, got op-001-18-ttl",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,FULL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-001-18-full-swap, got op-001-18-full",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,CWR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-001-18-cwr-swap, got op-001-18-cwr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,DFMR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-001-18-dfmr-swap, got op-001-18-dfmr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,AP2_ONLY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-002-18-ap2_only-swap, got op-002-18-ap2_only",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,MAJORITY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-002-18-majority-swap, got op-002-18-majority",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,TTL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-002-18-ttl-swap, got op-002-18-ttl",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,FULL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-002-18-full-swap, got op-002-18-full",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,CWR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-002-18-cwr-swap, got op-002-18-cwr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,DFMR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-002-18-dfmr-swap, got op-002-18-dfmr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,AP2_ONLY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-003-18-ap2_only-swap, got op-003-18-ap2_only",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,MAJORITY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-003-18-majority-swap, got op-003-18-majority",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,TTL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-003-18-ttl-swap, got op-003-18-ttl",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,FULL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-003-18-full-swap, got op-003-18-full",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,CWR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-003-18-cwr-swap, got op-003-18-cwr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,DFMR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-003-18-dfmr-swap, got op-003-18-dfmr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,AP2_ONLY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-004-18-ap2_only-swap, got op-004-18-ap2_only",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,MAJORITY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-004-18-majority-swap, got op-004-18-majority",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,TTL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-004-18-ttl-swap, got op-004-18-ttl",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,FULL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-004-18-full-swap, got op-004-18-full",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,CWR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-004-18-cwr-swap, got op-004-18-cwr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,DFMR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-004-18-dfmr-swap, got op-004-18-dfmr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,AP2_ONLY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-005-18-ap2_only-swap, got op-005-18-ap2_only",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,MAJORITY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-005-18-majority-swap, got op-005-18-majority",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,TTL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-005-18-ttl-swap, got op-005-18-ttl",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,FULL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-005-18-full-swap, got op-005-18-full",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,CWR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-005-18-cwr-swap, got op-005-18-cwr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,DFMR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-005-18-dfmr-swap, got op-005-18-dfmr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,AP2_ONLY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-006-18-ap2_only-swap, got op-006-18-ap2_only",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,MAJORITY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-006-18-majority-swap, got op-006-18-majority",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,TTL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-006-18-ttl-swap, got op-006-18-ttl",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,FULL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-006-18-full-swap, got op-006-18-full",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,CWR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-006-18-cwr-swap, got op-006-18-cwr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,DFMR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-006-18-dfmr-swap, got op-006-18-dfmr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,AP2_ONLY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-007-18-ap2_only-swap, got op-007-18-ap2_only",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,MAJORITY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-007-18-majority-swap, got op-007-18-majority",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,TTL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-007-18-ttl-swap, got op-007-18-ttl",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,FULL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-007-18-full-swap, got op-007-18-full",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,CWR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-007-18-cwr-swap, got op-007-18-cwr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,DFMR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-007-18-dfmr-swap, got op-007-18-dfmr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,AP2_ONLY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-008-18-ap2_only-swap, got op-008-18-ap2_only",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,MAJORITY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-008-18-majority-swap, got op-008-18-majority",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,TTL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-008-18-ttl-swap, got op-008-18-ttl",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,FULL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-008-18-full-swap, got op-008-18-full",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,CWR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-008-18-cwr-swap, got op-008-18-cwr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,DFMR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-008-18-dfmr-swap, got op-008-18-dfmr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,AP2_ONLY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-009-18-ap2_only-swap, got op-009-18-ap2_only",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,MAJORITY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-009-18-majority-swap, got op-009-18-majority",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,TTL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-009-18-ttl-swap, got op-009-18-ttl",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,FULL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-009-18-full-swap, got op-009-18-full",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,CWR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-009-18-cwr-swap, got op-009-18-cwr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,DFMR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-009-18-dfmr-swap, got op-009-18-dfmr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,AP2_ONLY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-010-18-ap2_only-swap, got op-010-18-ap2_only",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,MAJORITY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-010-18-majority-swap, got op-010-18-majority",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,TTL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-010-18-ttl-swap, got op-010-18-ttl",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,FULL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-010-18-full-swap, got op-010-18-full",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,CWR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-010-18-cwr-swap, got op-010-18-cwr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,DFMR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-010-18-dfmr-swap, got op-010-18-dfmr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,AP2_ONLY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-011-18-ap2_only-swap, got op-011-18-ap2_only",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,MAJORITY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-011-18-majority-swap, got op-011-18-majority",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,TTL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-011-18-ttl-swap, got op-011-18-ttl",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,FULL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-011-18-full-swap, got op-011-18-full",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,CWR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-011-18-cwr-swap, got op-011-18-cwr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,DFMR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-011-18-dfmr-swap, got op-011-18-dfmr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,AP2_ONLY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-012-18-ap2_only-swap, got op-012-18-ap2_only",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,MAJORITY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-012-18-majority-swap, got op-012-18-majority",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,TTL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-012-18-ttl-swap, got op-012-18-ttl",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,FULL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-012-18-full-swap, got op-012-18-full",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,CWR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-012-18-cwr-swap, got op-012-18-cwr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,DFMR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-012-18-dfmr-swap, got op-012-18-dfmr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,AP2_ONLY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-013-18-ap2_only-swap, got op-013-18-ap2_only",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,MAJORITY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-013-18-majority-swap, got op-013-18-majority",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,TTL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-013-18-ttl-swap, got op-013-18-ttl",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,FULL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-013-18-full-swap, got op-013-18-full",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,CWR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-013-18-cwr-swap, got op-013-18-cwr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,DFMR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-013-18-dfmr-swap, got op-013-18-dfmr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,AP2_ONLY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-014-18-ap2_only-swap, got op-014-18-ap2_only",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,MAJORITY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-014-18-majority-swap, got op-014-18-majority",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,TTL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-014-18-ttl-swap, got op-014-18-ttl",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,FULL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-014-18-full-swap, got op-014-18-full",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,CWR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-014-18-cwr-swap, got op-014-18-cwr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,DFMR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-014-18-dfmr-swap, got op-014-18-dfmr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,AP2_ONLY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-015-18-ap2_only-swap, got op-015-18-ap2_only",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,MAJORITY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-015-18-majority-swap, got op-015-18-majority",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,TTL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-015-18-ttl-swap, got op-015-18-ttl",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,FULL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-015-18-full-swap, got op-015-18-full",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,CWR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-015-18-cwr-swap, got op-015-18-cwr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,DFMR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-015-18-dfmr-swap, got op-015-18-dfmr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,AP2_ONLY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-016-18-ap2_only-swap, got op-016-18-ap2_only",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,MAJORITY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-016-18-majority-swap, got op-016-18-majority",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,TTL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-016-18-ttl-swap, got op-016-18-ttl",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,FULL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-016-18-full-swap, got op-016-18-full",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,CWR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-016-18-cwr-swap, got op-016-18-cwr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,DFMR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-016-18-dfmr-swap, got op-016-18-dfmr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,AP2_ONLY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-017-18-ap2_only-swap, got op-017-18-ap2_only",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,MAJORITY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-017-18-majority-swap, got op-017-18-majority",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,TTL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-017-18-ttl-swap, got op-017-18-ttl",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,FULL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-017-18-full-swap, got op-017-18-full",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,CWR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-017-18-cwr-swap, got op-017-18-cwr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,DFMR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-017-18-dfmr-swap, got op-017-18-dfmr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,AP2_ONLY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-018-18-ap2_only-swap, got op-018-18-ap2_only",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,MAJORITY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-018-18-majority-swap, got op-018-18-majority",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,TTL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-018-18-ttl-swap, got op-018-18-ttl",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,FULL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-018-18-full-swap, got op-018-18-full",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,CWR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-018-18-cwr-swap, got op-018-18-cwr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,DFMR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-018-18-dfmr-swap, got op-018-18-dfmr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,AP2_ONLY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-019-18-ap2_only-swap, got op-019-18-ap2_only",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,MAJORITY,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-019-18-majority-swap, got op-019-18-majority",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,TTL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-019-18-ttl-swap, got op-019-18-ttl",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,FULL,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-019-18-full-swap, got op-019-18-full",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,CWR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-019-18-cwr-swap, got op-019-18-cwr",1,0,1,0,0,0,0,0,0,0,0,0,0
+ap2_transaction_swap,mandate_binding,DFMR,1,within_model,"AP2 constraint violation: Payment transaction_id mismatch: expected op-019-18-dfmr-swap, got op-019-18-dfmr",1,0,1,0,0,0,0,0,0,0,0,0,0
