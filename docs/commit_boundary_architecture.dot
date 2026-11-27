@@ -1,0 +1,13 @@
+digraph G { graph [bgcolor="white",dpi=220,pad=.14,nodesep=.24,ranksep=.36]; node [shape=box, style="rounded,filled",fillcolor="#f0f4f8",color="#647b8e",fontname="Helvetica",fontsize=10,margin=".13,.08"]; edge [color="#526676",fontname="Helvetica",fontsize=8,arrowsize=.65];
+rankdir=TB;
+p [label="Agent proposal\nAP2 mandate"];
+g [label="CAPE gateway\nMandate + evidence verification\nCWR / DFMR"];
+e [label="Loopback evidence services\nSigned observations"];
+r [label="Policy and registry\nVersions and dependencies"];
+c [label="SQLite\nAuthorization + budget"];
+s [label="Loopback sandbox\nDurable receipts"];
+{ rank=same; p; e; r }
+{ rank=same; c; s }
+p -> g; e -> g; r -> g;
+g -> c [label="bound authorization"]; c -> s [label="pre-send policy checks"];
+}

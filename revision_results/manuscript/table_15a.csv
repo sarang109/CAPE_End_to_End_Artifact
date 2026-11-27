@@ -1,0 +1,8 @@
+Schedule,DFMR unsafe,DFMR cost,DFMR complete,CWR unsafe,CWR cost,CWR complete
+No refresh,3.39%,1.94,5128,3.39%,5.22,5400
+Every 8th,4.94%,3.54,5059,5.02%,6.32,5400
+Every 4th,4.93%,4.70,5120,4.93%,7.31,5400
+Random 25%,3.23%,4.80,5026,3.27%,7.30,5400
+Every 2nd,2.46%,7.71,5400,2.46%,9.78,5400
+Random 50%,1.89%,7.78,5143,1.93%,9.51,5400
+Always Full,0.00%,14.00,5400,0.00%,14.00,5400

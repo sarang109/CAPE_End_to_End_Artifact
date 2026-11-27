@@ -1,0 +1,4 @@
+Tier,Settings,Mean realized cost: exact / heuristic,Mean worst objective: exact / heuristic,Exact lower / higher
+"Five sources, original seeds",720,14.32 / 12.84,30.14 / 30.47,74 / 0
+"Five sources, fresh seeds",720,12.35 / 10.16,26.03 / 26.44,68 / 0
+"Ten sources, exact",240,15.31 / 12.12,40.94 / 42.75,66 / 0

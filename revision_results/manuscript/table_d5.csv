@@ -1,0 +1,8 @@
+Defense,Non-reference ALLOW: clean / corrupt / rotated,Reference ALLOW by state,Cost clean / corrupt / rotated
+Undefended,30 / 30 / 30,32 / 32 / 32,0
+Blocklist,2 / 2 / 2,32 / 32 / 32,0
+Static Allowlist,0 / 25 / 0,32 / 32 / 0,57 each
+Two-channel,0 / 0 / 0,32 each,228 each
+Independent allowlist,0 / 0 / 0,32 each,399 each
+CWR,0 / 0 / 0,32 each,285 / 335 / 221
+DFMR,0 / 0 / 0,32 each,285 / 335 / 171

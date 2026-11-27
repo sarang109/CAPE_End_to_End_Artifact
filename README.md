@@ -4,13 +4,34 @@ This artifact evaluates CAPE at an executable agentic-payment boundary. It creat
 
 It also contains a prompt-injection agent benchmark against frontier hosted language models (Anthropic Claude, OpenAI GPT, and Google Gemini) through their production APIs. **Google Gemini and OpenAI GPT have been executed with real results below; the Anthropic Claude adapter is included but was not run, so no Claude results are reported.** This is the primary agentic-model evaluation; it is the only track that makes real, non-loopback API calls, and every provider call is gated behind a command-line flag so it cannot run by accident.
 
+## Reproduce the revised manuscript tables and figures
+
+The [revised manuscript lineage](revision_results/manuscript/table_figure_manifest.csv)
+maps current manuscript numbers to their archived inputs, generated outputs and SHA-256 checksums.
+The [exports](revision_results/manuscript/) include the 29 data tables, six figures,
+and the plotted series for Figures 5 and 6. Tables 1–3 are editorial or illustrative
+tables, so the lineage identifies their manuscript locations. Archival timing rows are
+read from the pinned runs. Figure 6 uses the macOS arm64 decision-kernel rerun.
+
+Run from the repository root with Python 3.11 or later, Matplotlib installed, and
+Graphviz `dot` on the PATH:
+
+```bash
+PYTHONPATH=src python -m cape_artifact.reproduce_manuscript --output-dir /tmp/cape-manuscript
+```
+
+Use `--tables-only` for CSV exports without Matplotlib or Graphviz. The exporter
+reads saved rows and does not run payment services, query model APIs or rewrite the
+frozen run archives. Figure pixels and checksums can vary with font and renderer
+versions. The plotted data and table values are deterministic.
+
 ## Benchmark results
 
 The baseline archive remains at commit `fd299495752153500db479c9715d1ce9c377dde1`. The [baseline SHA-256 manifest](docs/submitted_results.sha256) protects its 64 files. The [release manifest](revision_results/2026-11-26-release-v1/release_manifest.json) records the historical run at `381dede` and the checksums of its result files. That commit identifies the code used for that run. Later runs record their own source provenance.
 
 | Study | Results |
 |---|---|
-| Baseline harness and result lineage | [Table and figure lineage](revision_results/2026-11-26-release-v1/local/table_figure_manifest.csv) |
+| Historical submission harness | [Original-numbering lineage](revision_results/2026-11-26-release-v1/local/table_figure_manifest.csv) |
 | Commit-boundary AP2 and matched factorial runs | [AP2 totals](revision_results/2026-11-26-release-v1/planning/ap2_totals.csv) and [factorial totals](revision_results/2026-11-26-release-v1/planning/factorial_totals.csv) |
 | DFMR tie-break and exact ten-source study | [Per-case rows](revision_results/2026-11-26-release-v1/followup/dfmr_followup_runs.csv) and [summary](revision_results/2026-11-26-release-v1/followup/dfmr_followup_summary.csv) |
 | Dense CWR confirmation on fresh seeds | [Paired results](revision_results/2026-11-26-release-v1/dense-cwr/dense_cwr_pairs.csv) |

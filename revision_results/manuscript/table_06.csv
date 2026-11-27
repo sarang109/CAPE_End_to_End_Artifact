@@ -1,0 +1,5 @@
+Planner,Mean cost,Total cost
+Full,38.69,20854
+Sequential,17.45,9407
+Greedy,7.58,4087
+CWR,7.10,3829

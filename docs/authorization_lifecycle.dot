@@ -1,0 +1,24 @@
+digraph G {
+ graph [bgcolor=white, dpi=235, pad=.12, nodesep=.24, ranksep=.32];
+ node [shape=box, style="rounded,filled", fillcolor="#f0f4f8", color="#61768a", fontname=Helvetica, fontsize=11, margin=".13,.07"];
+ edge [color="#4b6174", fontname=Helvetica, fontsize=9, arrowsize=.65];
+ n0 [label="Verify AP2 mandate and capture\npolicy and registry snapshots"];
+ n1 [label="Acquire and verify evidence"];
+ n2 [label="Revalidate, commit authorization,\nand reserve budget", fillcolor="#dfeaf3"];
+ a [label="STEP-UP. No new reservation.", fillcolor="#f5f5f5"];
+ n3 [label="Claim execution and recheck policy\nepoch, revocation, and exposure"];
+ b [label="Release reservation\nbefore execution claim", fillcolor="#f5f5f5"];
+ c [label="Hold reservation\nafter claim", fillcolor="#f5f5f5"];
+ n4 [label="Send to loopback sandbox"];
+ n5 [label="Complete on matching\ndurable receipt"];
+ n0 -> n1 -> n2 -> n3 -> n4;
+ n2 -> a [label="commit conflict"];
+ n3 -> b [label="pre-claim failure"];
+ n3 -> c [label="post-claim failure"];
+ n4 -> n5 [label="receipt"];
+ n4 -> c [label="uncertain"];
+ c -> n5 [label="reconcile", style=dashed];
+ {rank=same; n2; a}
+ {rank=same; b; n3}
+ {rank=same; n4; c}
+}

@@ -1,0 +1,10 @@
+Subset,Method,Terminal outcome,Mean cost,p95 cost,Mean queries
+All (n=1000),Full,100% certified,33.76,40,8.00
+All (n=1000),Sequential,100% certified,10.80,17,4.24
+All (n=1000),CWR,51.4% ALLOW; 48.6% step-up,16.19,34,4.03
+All (n=1000),DFMR,100% certified,5.20,10,1.22
+All (n=1000),Heuristic,100% certified,4.72,10,1.22
+ALLOW (n=514),CWR,100% ALLOW,5.10,12,1.45
+ALLOW (n=514),DFMR,100% ALLOW,5.25,10,1.22
+DENY (n=486),CWR,100% step-up,27.91,36,6.77
+DENY (n=486),DFMR,100% DENY,5.14,9,1.22

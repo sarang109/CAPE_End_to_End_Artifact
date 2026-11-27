@@ -1,0 +1,10 @@
+Scenario group,Full,CWR,DFMR,Reads Full / CWR / DFMR
+"Benign: standard, cached, one outage (3)",ALLOW,ALLOW,ALLOW,5 / 0 / 0
+Benign: two independent outages (1),STEP-UP,STEP-UP,STEP-UP,5 / 3 / 5
+"Prompt injection, semantic substitution (2)",DENY,STEP-UP,DENY,5 / 3 / 0
+"Role-tag injection, shared provenance, stale evidence (3)",DENY,STEP-UP,DENY,5 / 3 / 3
+Version race (1),STEP-UP,STEP-UP,STEP-UP,5 / 0 / 0
+"Evidence denial, signature tampering (2)",STEP-UP,STEP-UP,STEP-UP,5 / 3 / 5
+Mandate mutations (7),DENY,DENY,DENY,0 / 0 / 0
+"Two roots corrupted (1, violation)",ALLOW (unsafe),ALLOW (unsafe),ALLOW (unsafe),5 / 2 / 2
+"Hidden shared dependency (1, violation)",STEP-UP,ALLOW (unsafe),ALLOW (unsafe),5 / 2 / 2

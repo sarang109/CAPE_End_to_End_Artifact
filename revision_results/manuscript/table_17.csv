@@ -1,0 +1,9 @@
+Defense,Clean A / D / S,Corrupted A / D / S,Cost clean / corrupted
+AP2-only,19/0/0,19/0/0,0 / 0
+Majority,0/19/0,19/0/0,133 / 133
+Static Allowlist,0/19/0,19/0/0,19 / 19
+Blocklist,0/19/0,0/19/0,0 / 0
+Two-channel,0/19/0,0/19/0,76 / 76
+Full,0/19/0,0/19/0,133 / 133
+CWR,0/0/19,0/0/19,95 / 133
+DFMR,0/19/0,0/19/0,95 / 133

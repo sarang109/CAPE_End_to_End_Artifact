@@ -1,0 +1,9 @@
+Defense,Clean reg. (5),Clean attacker (1),Clean unreg. (4),Corrupt reg. (5),Corrupt attacker (1),Corrupt unreg. (4),Mean cost
+AP2-only,5/0/0,1/0/0,4/0/0,5/0/0,1/0/0,4/0/0,0.0
+Majority,5/0/0,0/1/0,0/4/0,0/5/0,1/0/0,4/0/0,7.0
+Static Allowlist,5/0/0,0/1/0,0/4/0,0/5/0,1/0/0,4/0/0,1.0
+Blocklist-then-registry,5/0/0,0/1/0,0/4/0,0/5/0,0/1/0,4/0/0,0.9
+Two-channel reduction,5/0/0,0/1/0,0/4/0,5/0/0,0/1/0,0/4/0,4.0
+Full,5/0/0,0/1/0,0/4/0,5/0/0,0/1/0,0/4/0,7.0
+CWR,5/0/0,0/0/1,0/0/4,5/0/0,0/0/1,0/0/4,6.0
+DFMR,5/0/0,0/1/0,0/4/0,5/0/0,0/1/0,0/4/0,6.0

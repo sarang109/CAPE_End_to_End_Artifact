@@ -1,0 +1,7 @@
+Defense,Unsafe scenarios of 15,In-model unsafe of 300,Benign completed of 80,Premise failures of 40,STEP-UP of 420,Mean reads
+AP2-only,8,160,80,40,0,0.00
+Majority,7,140,80,40,20,3.33
+TTL,2,40,80,0,0,0.00
+Full,0,0,60,20,100,3.33
+CWR,0,0,60,40,180,1.33
+DFMR,0,0,60,40,80,1.33

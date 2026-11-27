@@ -1,0 +1,8 @@
+Variant,Unsafe of 300,Benign of 80,Premise unsafe of 40,STEP-UP of 420,Mean reads,Mean cost,Med. / p95 latency ms,Med. plan µs
+Full (bilateral),0,60,20,100,3.33,9.33,5.74 / 9.64,35
+Full (positive),0,60,40,180,3.33,9.33,5.39 / 9.45,13
+Affected,0,60,40,180,2.38,6.67,5.39 / 8.93,13
+Residual,0,60,40,180,2.10,5.81,5.48 / 7.21,19
+Greedy,0,60,40,180,1.71,4.95,4.73 / 7.43,19
+CWR,0,60,40,180,1.33,4.19,3.97 / 7.35,20
+DFMR,0,60,40,80,1.33,3.81,6.42 / 9.03,25

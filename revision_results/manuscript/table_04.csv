@@ -1,0 +1,10 @@
+Variant,Unsafe of 320,Benign completed of 320,Fetches,Weighted cost
+Quote,320,320,0,0
+Majority,200,320,3680,7956
+Static,180,240,0,0
+TTL,120,240,480,1040
+Full,0,237,4040,8736
+Affected,0,237,1440,3184
+Residual,0,237,1101,2442
+Greedy,0,237,923,1903
+CWR,0,237,923,1903

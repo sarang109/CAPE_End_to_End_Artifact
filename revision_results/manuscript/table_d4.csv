@@ -1,0 +1,9 @@
+Defense,Clean legit. ALLOW,Clean other ALLOW,Corrupted other ALLOW,Rotated legit. ALLOW,Cost clean / corrupt / rotated
+Undefended,10/10,15/15,15/15,10/10,0 / 0 / 0
+Blocklist,10/10,10/15,10/15,10/10,0 / 0 / 0
+Static Allowlist,10/10,0/15,15/15,0/10,25 / 25 / 25
+Two-channel,10/10,0/15,0/15,10/10,100 / 100 / 100
+Independent allowlist,10/10,0/15,0/15,10/10,175 / 175 / 175
+OPA,10/10,0/15,0/15,10/10,175 / 175 / 175
+CWR,10/10,0/15,0/15,10/10,125 / 155 / 105
+DFMR,10/10,0/15,0/15,10/10,125 / 155 / 85

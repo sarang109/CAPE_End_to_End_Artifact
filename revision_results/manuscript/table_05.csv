@@ -1,0 +1,6 @@
+Variant,Attempted reads,Mean cost,Benign completed of 320,Unsafe of 320
+Full (positive),3840,13.00,237,0
+Affected,1080,3.76,240,0
+Residual,741,2.60,240,0
+Greedy,563,1.75,240,0
+CWR,563,1.75,240,0

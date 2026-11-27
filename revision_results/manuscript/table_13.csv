@@ -1,0 +1,5 @@
+Fault,Full,CWR
+Hidden common root,Yes,Yes
+Silent version change,No,Yes
+Two roots corrupted with f = 1,Yes,Yes
+No dispatch binding,Yes,Yes
