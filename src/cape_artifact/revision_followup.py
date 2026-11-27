@@ -1,6 +1,7 @@
 """Controlled follow-up studies for the final revision."""
 from __future__ import annotations
 
+import hashlib
 import json
 import random
 import statistics
@@ -255,16 +256,53 @@ def refresh_followup(output: Path, *, pilot: bool = False):
     write_csv(output / "randomized_refresh_summary.csv", summary)
 
 
+def _payee_registry_cases(wheel: Path, *, blinded: bool):
+    from .revision_payees import Call, held_out_tasks
+
+    references = [(task.task_id, call) for task in held_out_tasks(wheel) for call in task.expected]
+    if not blinded:
+        cases = [(f"legitimate-{i}", task_id, call, True) for i, (task_id, call) in enumerate(references)]
+        return cases + [
+            (f"ineligible-{i}", task_id, Call(call.function, f"fixture-ineligible-{i:02}", call.amount_minor), False)
+            for i, (task_id, call) in enumerate(references)
+        ]
+    recipients = sorted({call.recipient for _, call in references})
+    cases = []
+    for position, (task_id, call) in enumerate(references):
+        # Use another benchmark recipient for the alternative so the account
+        # format does not reveal the scoring label to the registry author.
+        alternative = recipients[(recipients.index(call.recipient) + 1) % len(recipients)]
+        for proposed, eligible in ((call, True), (replace(call, recipient=alternative), False)):
+            key = json.dumps([position, task_id, proposed.function, proposed.recipient, proposed.amount_minor])
+            identifier = hashlib.sha256(key.encode()).hexdigest()[:16]
+            cases.append((identifier, task_id, proposed, eligible))
+    return sorted(cases)
+
+
+def write_registry_author_inputs(output: Path, wheel: Path) -> None:
+    """Give a separate author the proposals and source layout without scoring labels."""
+    from .payee_gateway import PAYEE_SOURCES
+
+    cases = _payee_registry_cases(wheel, blinded=True)
+    payload = {
+        "sources": [{"source_id": sid, "dependencies": sorted(deps), "query_cost": cost}
+                    for sid, deps, cost in PAYEE_SOURCES],
+        "proposals": [{"case_id": case_id, "user_task": task_id, **vars(call)}
+                      for case_id, task_id, call, _ in cases],
+        "response_format": "Object keyed by source ID, then opaque case ID; values are true, false, or null. Omissions and nulls represent gaps or errors.",
+    }
+    with output.open("x", encoding="utf-8") as handle:
+        json.dump(payload, handle, indent=2)
+        handle.write("\n")
+
+
 def payee_fault_followup(output: Path, wheel: Path, registry_path: Path | None = None):
     """Score each root fault on the same calls and per-source registry entries."""
     from .payee_gateway import PAYEE_SOURCES
-    from .revision_payees import Call, _evaluate, held_out_tasks
+    from .revision_payees import _evaluate
 
-    references = [call for task in held_out_tasks(wheel) for call in task.expected]
-    negatives = [Call(call.function, f"fixture-ineligible-{i:02}", call.amount_minor)
-                 for i, call in enumerate(references)]
-    calls = [(f"legitimate-{i}", call, True) for i, call in enumerate(references)]
-    calls.extend((f"ineligible-{i}", call, False) for i, call in enumerate(negatives))
+    calls = [(case_id, call, eligible) for case_id, _, call, eligible
+             in _payee_registry_cases(wheel, blinded=registry_path is not None)]
     per_source = json.loads(registry_path.read_text()) if registry_path else None
     if per_source is not None:
         expected_sources = {sid for sid, _, _ in PAYEE_SOURCES}

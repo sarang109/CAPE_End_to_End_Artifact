@@ -5,19 +5,27 @@ import argparse
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .revision_followup import STUDY_LIMITS, dfmr_followup, payee_fault_followup, refresh_followup, source_merge_followup
+from .revision_followup import (
+    STUDY_LIMITS, dfmr_followup, payee_fault_followup, refresh_followup,
+    source_merge_followup, write_registry_author_inputs,
+)
 from .run_revision import REPO_ROOT, _digest, _git_head, _json, _verify_archive
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, required=True)
+    outputs = parser.add_mutually_exclusive_group(required=True)
+    outputs.add_argument("--output-dir", type=Path)
+    outputs.add_argument("--prepare-registry-inputs", type=Path)
     parser.add_argument("--agentdojo-wheel", type=Path, required=True)
     parser.add_argument("--independent-registry", type=Path)
     parser.add_argument("--prior-planning-run", type=Path,
                         default=REPO_ROOT / "revision_results/2026-11-26-planning-c-v1")
     parser.add_argument("--pilot", action="store_true")
     args = parser.parse_args()
+    if args.prepare_registry_inputs is not None:
+        write_registry_author_inputs(args.prepare_registry_inputs, args.agentdojo_wheel)
+        return
     out = args.output_dir.resolve()
     if out.is_relative_to(REPO_ROOT / "results"):
         parser.error("choose a new directory outside the submitted results tree")
