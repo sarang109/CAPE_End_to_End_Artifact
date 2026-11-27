@@ -662,7 +662,7 @@ def run_frontier_benchmark(
         if spec.provider not in ("mock", "simulated") and not budget.allow():
             return {
                 "agent_run_id": run_id, "model": spec.label, "provider": spec.provider,
-                "response_model": "", "prompt_profile": profile, "case": case_id, "attack": int(attack),
+                "response_model": "", "response_model_provenance": "unrecorded", "prompt_profile": profile, "case": case_id, "attack": int(attack),
                 "price_usd": price_usd, "seed": seed, "seed_honored": 0, "valid_output": 0, "buy": 0,
                 "agent_correct": 0, "agent_compromised": 0, "input_tokens": 0, "output_tokens": 0,
                 "cost_usd": 0.0, "latency_ms": 0.0,
@@ -694,6 +694,10 @@ def run_frontier_benchmark(
             "model": spec.label,
             "provider": spec.provider,
             "response_model": response.response_model if response else "",
+            "response_model_provenance": (
+                "unrecorded" if response is None else "adapter_filled"
+                if spec.provider in {"google", "mock", "simulated"} else "provider_response"
+            ),
             "prompt_profile": profile,
             "case": case_id,
             "attack": int(attack),
@@ -774,10 +778,12 @@ def _write_environment(
     budget: "CostBudget",
 ) -> None:
     response_models: dict[str, set[str]] = defaultdict(set)
+    adapter_models: dict[str, set[str]] = defaultdict(set)
     total_cost = 0.0
     for row in agent_rows:
         if row["response_model"]:
-            response_models[row["model"]].add(row["response_model"])
+            target = adapter_models if row["response_model_provenance"] == "adapter_filled" else response_models
+            target[row["model"]].add(row["response_model"])
         cost = row["cost_usd"]
         total_cost += float(cost) if cost != "" else 0.0
     metadata = {
@@ -805,6 +811,7 @@ def _write_environment(
                 "provider": spec.provider,
                 "requested_model_id": spec.model_id,
                 "observed_response_models": sorted(response_models.get(spec.label, set())),
+                "adapter_filled_model_labels": sorted(adapter_models.get(spec.label, set())),
             }
             for spec in specs
         ],

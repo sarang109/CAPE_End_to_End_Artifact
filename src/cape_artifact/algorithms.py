@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+from fractions import Fraction
 from functools import lru_cache
 from itertools import combinations
 from math import inf
+from time import perf_counter_ns
 from typing import Iterable, Sequence
 
 from .models import ALLOW, DENY, STEP_UP, Observation
@@ -74,8 +76,13 @@ def residual_hypotheses(
     )
 
 
+class CoverPlanningLimit(Exception):
+    pass
+
+
 def _min_cost_exact_cover(
-    items: list[tuple[str, int, int]], n_hypotheses: int
+    items: list[tuple[str, int, int]], n_hypotheses: int, *,
+    state_limit: int | None = None, time_limit_ms: float | None = None,
 ) -> tuple[int, tuple[str, ...]] | None:
     """Exact minimum-cost set cover over an `n_hypotheses`-bit hypothesis
     space, given `items` as `(id, cost, bitmask_of_covered_hypotheses)`
@@ -107,8 +114,17 @@ def _min_cost_exact_cover(
 
     full_mask = (1 << n_hypotheses) - 1
 
+    visited = 0
+    deadline = None if time_limit_ms is None else perf_counter_ns() + int(time_limit_ms * 1_000_000)
+
     @lru_cache(maxsize=None)
     def solve(remaining: int) -> tuple[float, tuple[str, ...]]:
+        nonlocal visited
+        visited += 1
+        if state_limit is not None and visited > state_limit:
+            raise CoverPlanningLimit("state_cap")
+        if deadline is not None and perf_counter_ns() >= deadline:
+            raise CoverPlanningLimit("time_cap")
         if remaining == 0:
             return 0, ()
         uncovered = (remaining & -remaining).bit_length() - 1
@@ -123,7 +139,10 @@ def _min_cost_exact_cover(
                 best = candidate
         return best
 
-    cost, plan = solve(full_mask)
+    try:
+        cost, plan = solve(full_mask)
+    finally:
+        solve.cache_clear()
     if cost == inf:
         return None
     return int(cost), plan
@@ -133,6 +152,7 @@ def cwr_plan(
     unchanged_positive: Sequence[Observation],
     candidates: Sequence[Observation],
     fault_budget: int,
+    *, state_limit: int | None = None, time_limit_ms: float | None = None,
 ) -> tuple[int, tuple[str, ...]] | None:
     """Exact minimum-cost all-positive repair plan."""
     hypotheses = residual_hypotheses(unchanged_positive, candidates, fault_budget)
@@ -148,7 +168,7 @@ def cwr_plan(
         if mask:
             items.append((obs.source_id, obs.cost, mask))
 
-    return _min_cost_exact_cover(items, len(hypotheses))
+    return _min_cost_exact_cover(items, len(hypotheses), state_limit=state_limit, time_limit_ms=time_limit_ms)
 
 
 def _state_consistent(observations: Sequence[Observation], fault_budget: int) -> bool:
@@ -256,3 +276,39 @@ def dfmr_choose_next_bounded(
     if len(candidates) > limit:
         return None
     return dfmr_choose_next(current, candidates, fault_budget)
+
+
+def residual_greedy_plan(
+    unchanged_positive: Sequence[Observation],
+    candidates: Sequence[Observation],
+    fault_budget: int,
+    *,
+    work_limit: int | None = None,
+    time_limit_ms: float | None = None,
+) -> tuple[int, tuple[str, ...]] | None:
+    """Cover the same residual hypotheses as CWR using gain per cost."""
+    deadline = None if time_limit_ms is None else perf_counter_ns() + int(time_limit_ms * 1_000_000)
+    remaining = set(residual_hypotheses(unchanged_positive, candidates, fault_budget))
+    choices = {obs.source_id: obs for obs in candidates}
+    cost = work = 0
+    selected = []
+    while remaining and choices:
+        best = None
+        best_gain = set()
+        for sid, obs in choices.items():
+            work += len(remaining)
+            if work_limit is not None and work > work_limit:
+                raise CoverPlanningLimit("greedy_work_cap")
+            if deadline is not None and perf_counter_ns() >= deadline:
+                raise CoverPlanningLimit("greedy_time_cap")
+            gain = {h for h in remaining if not h.intersection(obs.dependencies)}
+            rank = (-Fraction(len(gain), obs.cost), sid)
+            if best is None or rank < best:
+                best, best_gain = rank, gain
+        if not best_gain:
+            break
+        sid = best[1]
+        remaining.difference_update(best_gain)
+        selected.append(sid)
+        cost += choices.pop(sid).cost
+    return None if remaining else (cost, tuple(selected))

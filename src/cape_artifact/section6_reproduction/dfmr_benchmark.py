@@ -49,7 +49,7 @@ def build_world(seed: int):
 def run_full(current_obs, candidates):
     observations = [current_obs] + [Observation(spec["id"], "sku", 1, value, spec["deps"], spec["cost"]) for spec, value in candidates]
     verdict = bilateral_decision(observations, FAULT_BUDGET)
-    cost = sum(o.cost for o in observations)
+    cost = sum(o.cost for o in observations[1:])
     return verdict, cost, len(candidates)
 
 

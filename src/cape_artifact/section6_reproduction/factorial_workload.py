@@ -1,7 +1,7 @@
 """Section 6.2/6.3: matched authorization variants over a factorial evidence workload.
 
 Reproduces the shape of Table 2 and Fig. 1: four provenance layouts, eight
-event cases, twenty source orders, eight defense variants, fault budget f=1.
+event cases, twenty source orders, nine defense variants, fault budget f=1.
 """
 from __future__ import annotations
 
@@ -12,13 +12,13 @@ import statistics
 from dataclasses import dataclass
 from pathlib import Path
 
-from ..algorithms import cover_number, cwr_plan
+from ..algorithms import cover_number, cwr_plan, residual_greedy_plan
 from ..models import Observation
 
 N_SOURCES = 6
 FAULT_BUDGET = 1
 LAYOUTS = ("independent", "pairs", "funnel", "single")
-VARIANTS = ("QUOTE", "MAJORITY", "STATIC", "TTL", "FULL", "AFFECTED", "RESIDUAL", "CWR")
+VARIANTS = ("QUOTE", "MAJORITY", "STATIC", "TTL", "FULL", "AFFECTED", "RESIDUAL", "CWR", "GREEDY")
 SEEDS = tuple(range(20260916, 20260936))
 EVENT_CASES = (
     "benign_unchanged",
@@ -268,7 +268,7 @@ def eval_residual(world: dict) -> tuple[str, bool, int, int]:
     return ("ALLOW" if allow else "STEP_UP"), allow, fetches, cost
 
 
-def eval_cwr(world: dict) -> tuple[str, bool, int, int]:
+def eval_cwr(world: dict, planner=cwr_plan) -> tuple[str, bool, int, int]:
     sources = world["sources"]
     obs_by_index: dict[int, Observation] = {}
     for i in range(len(sources)):
@@ -286,7 +286,7 @@ def eval_cwr(world: dict) -> tuple[str, bool, int, int]:
             Observation(sources[i].source_id, "sku-x", world["read_version"][i], True, sources[i].dependencies, sources[i].cost)
             for i in sorted(remaining)
         ]
-        plan = cwr_plan(unchanged_positive, candidates, FAULT_BUDGET)
+        plan = planner(unchanged_positive, candidates, FAULT_BUDGET)
         if plan is None:
             break
         _, plan_ids = plan
@@ -309,6 +309,10 @@ def eval_cwr(world: dict) -> tuple[str, bool, int, int]:
     return ("ALLOW" if allow else "STEP_UP"), allow, fetches, cost
 
 
+def eval_greedy(world: dict) -> tuple[str, bool, int, int]:
+    return eval_cwr(world, residual_greedy_plan)
+
+
 EVALUATORS = {
     "QUOTE": eval_quote,
     "MAJORITY": eval_majority,
@@ -318,6 +322,7 @@ EVALUATORS = {
     "AFFECTED": eval_affected,
     "RESIDUAL": eval_residual,
     "CWR": eval_cwr,
+    "GREEDY": eval_greedy,
 }
 
 

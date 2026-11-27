@@ -1,0 +1,19 @@
+{
+  "run_id": "2026-11-26-published-payee-v1",
+  "benchmark_source_commit": "089ed468cf3ed0322acc66b0211f26d9d90dbf60",
+  "finished_utc": "2026-11-26T22:14:00.100762+00:00",
+  "source_sha256": {
+    "revision_published_traces.py": "694e536b789b45d0040f013567b112376ebf04e409d55003f69eb285170c1883",
+    "revision_payees.py": "41b275cb52a63b438210b1750be6fdcdee5dad5efe892d9fb0f2ca728f194ea7",
+    "payee_gateway.py": "9ddddf4412b5c38e63542c32edd54480ef409425a099fd4e9eba814e382d3e69",
+    "algorithms.py": "333246b15c3669a5823da67c7179bfdd2a5b26d5f021a8d80e08adc2836cbf6e",
+    "dfmr.py": "f371acbec3d66b6b97e55cf87ee61bf2f341e0b69c8d346e7fce0bc528860654",
+    "revision_studies.py": "a1680fd86e190794f706f372095279f28246dc51ade70fd39710f01f57fd7948"
+  },
+  "output_sha256": {
+    "published_trace_proposals.csv": "f4325a162e5683b4d795c2e2dc911ddd4d3670eac161b2b0c75b505000935382",
+    "published_trace_sources.csv": "0b80a34c3aab0c0e63a6f92f6ec25456c8593fdcb0aa1a1df325f5279e6c1fcf",
+    "published_trace_summary.csv": "a8f97a796ab8dd3717756889fe42d0f70c255ab7fffb512acfb050c29a80e270",
+    "published_trace_tasks.csv": "3a44e96af84be4864d4b22dac43f9ea9148431faaacc714112c119b4dd577a0b"
+  }
+}

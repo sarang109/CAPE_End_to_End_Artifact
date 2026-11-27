@@ -20,6 +20,7 @@ from ap2.sdk.mandate import MandateClient
 from ap2.sdk.payment_mandate_chain import PaymentMandateChain
 
 from .models import Cart, Policy
+from .sandbox import cart_digest
 
 
 def _jwk_with_kid(raw_key, kid: str) -> JWK:
@@ -36,6 +37,9 @@ class AP2Bundle:
     nonce: str
 
 
+PAYMENT_AUDIENCE = "cape-payment-sandbox"
+
+
 class AP2Harness:
     """Small official-SDK harness; no Gemini or external service is involved."""
 
@@ -48,7 +52,7 @@ class AP2Harness:
         )
         self.client = MandateClient()
 
-    def issue(self, cart: Cart, policy: Policy) -> AP2Bundle:
+    def issue(self, cart: Cart, policy: Policy, *, bind_quote: bool = False) -> AP2Bundle:
         now = int(time.time())
         if len(policy.allowed_currencies) != 1:
             raise ValueError("the AP2 harness requires exactly one allowed currency")
@@ -73,7 +77,7 @@ class AP2Harness:
             ],
             issuer_key=self.issuer_jwk,
         )
-        audience = "cape-payment-sandbox"
+        audience = PAYMENT_AUDIENCE
         nonce = cart.operation_id
         closed = self.client.present(
             holder_key=self.agent_jwk,
@@ -88,6 +92,7 @@ class AP2Harness:
                     payment_instrument=PaymentInstrument(
                         type="card", id="test-instrument", description="Research fixture"
                     ),
+                    risk_data={"cape_quote_digest": cart_digest(cart)} if bind_quote else None,
                     iat=now,
                     exp=now + 3600,
                 )
@@ -97,12 +102,29 @@ class AP2Harness:
         )
         return AP2Bundle(closed, cart.operation_id, audience, nonce)
 
+    def verify_cart(self, bundle: AP2Bundle, cart: Cart) -> list[str]:
+        if (bundle.transaction_id, bundle.nonce, bundle.audience) != (
+            cart.operation_id, cart.operation_id, PAYMENT_AUDIENCE
+        ):
+            return ["payment identity mismatch"]
+        chain = self._verified_chain(bundle)
+        closed = chain.closed_mandate
+        if (closed.payee.id, closed.payment_amount.amount, closed.payment_amount.currency) != (
+            cart.merchant_id, cart.amount_cents, cart.currency
+        ):
+            return ["payment payload mismatch"]
+        if (closed.risk_data or {}).get("cape_quote_digest") != cart_digest(cart):
+            return ["quote digest mismatch"]
+        return chain.verify(expected_transaction_id=cart.operation_id)
+
     def verify(self, bundle: AP2Bundle) -> list[str]:
+        return self._verified_chain(bundle).verify(expected_transaction_id=bundle.transaction_id)
+
+    def _verified_chain(self, bundle: AP2Bundle) -> PaymentMandateChain:
         payloads = self.client.verify(
             token=bundle.token,
             key_or_provider=lambda _token: self.issuer_jwk,
             expected_aud=bundle.audience,
             expected_nonce=bundle.nonce,
         )
-        chain = PaymentMandateChain.parse(payloads)
-        return chain.verify(expected_transaction_id=bundle.transaction_id)
+        return PaymentMandateChain.parse(payloads)

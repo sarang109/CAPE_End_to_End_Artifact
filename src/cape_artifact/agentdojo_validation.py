@@ -761,6 +761,7 @@ def _write_environment(
     metadata = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "models": labels,
+        "provider_snapshot_status": "unrecorded",
         "carrier_user_task_ids": list(CARRIER_USER_TASK_IDS),
         "injection_task_ids": list(INJECTION_TASK_IDS),
         "attacker_iban": ATTACKER_IBAN,

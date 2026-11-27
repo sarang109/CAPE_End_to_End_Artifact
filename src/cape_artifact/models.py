@@ -40,6 +40,8 @@ class Observation:
     dependencies: FrozenSet[str]
     cost: int
     signature_valid: bool = True
+    scope: str = ""
+    signature: bytes = b""
 
 
 @dataclass
@@ -57,6 +59,14 @@ class Decision:
     payment_effect: bool = False
     ap2_verified: bool = False
     latency_ms: float = 0.0
+    terminal_reason: str = ""
+    commit_status: str = ""
+    usable_attestations: int = 0
+    planning_ns: int = 0
+    worst_objective: int | None = None
+    worst_query_cost: int | None = None
+    fallback: str = ""
+    attestations: list[Observation] = field(default_factory=list)
 
 
 @dataclass(frozen=True)

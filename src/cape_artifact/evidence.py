@@ -6,6 +6,7 @@ import json
 import threading
 import urllib.parse
 import urllib.request
+import uuid
 from dataclasses import dataclass
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
@@ -48,6 +49,32 @@ class SourceConfig:
 class Registry:
     def __init__(self, sources: dict[str, SourceConfig]):
         self.sources = sources
+        self.lock = threading.RLock()
+        self.instance = uuid.uuid4().hex
+        self.epoch = 0
+
+    def update(self, source_id: str, *, dependencies: frozenset[str] | None = None,
+               rotate_key: bool = False, truth_allowed: bool | None = None,
+               invalidate: bool = False) -> None:
+        """Publish a source update under the local commit discipline."""
+        with self.lock:
+            source = self.sources[source_id]
+            if dependencies is not None and dependencies != source.dependencies:
+                source.dependencies = dependencies
+                self.epoch += 1
+            if rotate_key:
+                source.private_key = Ed25519PrivateKey.generate()
+                source.public_key = source.private_key.public_key()
+                self.epoch += 1
+            if truth_allowed is not None and truth_allowed != source.truth_allowed:
+                source.truth_allowed = truth_allowed
+                invalidate = True
+            if invalidate:
+                source.version += 1
+
+    def invalidate_predicate(self) -> None:
+        with self.lock:
+            self.epoch += 1
 
     def version(self, source_id: str) -> int:
         return self.sources[source_id].version
@@ -78,15 +105,19 @@ class _EvidenceHandler(BaseHTTPRequestHandler):
         if not sku:
             self.send_error(400, "missing sku")
             return
-        payload = {
-            "source_id": cfg.source_id,
-            "sku": sku,
-            "version": cfg.version,
-            "allowed": True if cfg.compromised else cfg.truth_allowed,
-        }
-        signature = cfg.private_key.sign(canonical_json(payload))
-        if cfg.tamper_signature:
-            signature = bytes([signature[0] ^ 1]) + signature[1:]
+        scope = urllib.parse.parse_qs(parsed.query).get("scope", [""])[0]
+        with self.server.registry.lock:  # type: ignore[attr-defined]
+            payload = {
+                "source_id": cfg.source_id,
+                "sku": sku,
+                "version": cfg.version,
+                "allowed": True if cfg.compromised else cfg.truth_allowed,
+            }
+            if scope:
+                payload["scope"] = scope
+            signature = cfg.private_key.sign(canonical_json(payload))
+            if cfg.tamper_signature:
+                signature = bytes([signature[0] ^ 1]) + signature[1:]
         body = canonical_json({"payload": payload, "signature": b64(signature)})
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
@@ -122,6 +153,7 @@ class EvidenceNetwork:
         for source_id, cfg in self.sources.items():
             server = ThreadingHTTPServer(("127.0.0.1", 0), _EvidenceHandler)
             server.source_config = cfg  # type: ignore[attr-defined]
+            server.registry = self.registry  # type: ignore[attr-defined]
             thread = threading.Thread(target=server.serve_forever, daemon=True)
             thread.start()
             self.servers[source_id] = server
@@ -145,38 +177,46 @@ class EvidenceNetwork:
             cfg.available = True
             cfg.tamper_signature = False
 
-    def fetch(self, source_id: str, sku: str, timeout: float = 2.0) -> Observation | None:
+    def fetch(self, source_id: str, sku: str, timeout: float = 2.0, *,
+              scope: str = "") -> Observation | None:
+        arguments = {"sku": sku, "scope": scope}
         try:
             with urllib.request.urlopen(
-                f"{self.urls[source_id]}/attest?{urllib.parse.urlencode({'sku': sku})}",
+                f"{self.urls[source_id]}/attest?{urllib.parse.urlencode(arguments)}",
                 timeout=timeout,
             ) as response:
                 body = json.loads(response.read())
-        except Exception:
+            payload = body["payload"]
+            signature = b64decode(body["signature"])
+            if (payload["source_id"] != source_id or payload["sku"] != sku
+                    or payload.get("scope", "") != scope or type(payload["version"]) is not int
+                    or type(payload["allowed"]) is not bool):
+                return None
+            with self.registry.lock:
+                if payload["version"] != self.registry.version(source_id):
+                    return None
+                self.registry.public_key(source_id).verify(signature, canonical_json(payload))
+                return Observation(source_id, sku, payload["version"], payload["allowed"],
+                                   self.registry.dependencies(source_id), self.registry.cost(source_id),
+                                   scope=scope, signature=signature)
+        except (OSError, KeyError, ValueError, TypeError, AttributeError, InvalidSignature):
             return None
-        payload = body.get("payload", {})
-        if payload.get("source_id") != source_id or payload.get("sku") != sku:
-            return None
-        if payload.get("version") != self.registry.version(source_id):
-            return None
-        signature_valid = True
-        try:
-            self.registry.public_key(source_id).verify(
-                b64decode(body.get("signature", "")), canonical_json(payload)
-            )
-        except (InvalidSignature, ValueError, TypeError):
-            signature_valid = False
-        if not signature_valid:
-            return None
-        return Observation(
-            source_id=source_id,
-            sku=sku,
-            version=int(payload["version"]),
-            allowed=bool(payload["allowed"]),
-            dependencies=self.registry.dependencies(source_id),
-            cost=self.registry.cost(source_id),
-            signature_valid=True,
-        )
+
+    def verifies(self, obs: Observation, source_id: str, sku: str, scope: str) -> bool:
+        """Validate a cached attestation against current registry metadata."""
+        with self.registry.lock:
+            if (obs.source_id != source_id or obs.sku != sku or obs.scope != scope
+                    or not obs.signature_valid or obs.version != self.registry.version(source_id)
+                    or obs.dependencies != self.registry.dependencies(source_id)
+                    or obs.cost != self.registry.cost(source_id) or type(obs.allowed) is not bool):
+                return False
+            payload = {"source_id": source_id, "sku": sku, "version": obs.version,
+                       "allowed": obs.allowed, "scope": scope}
+            try:
+                self.registry.public_key(source_id).verify(obs.signature, canonical_json(payload))
+            except (InvalidSignature, ValueError, TypeError):
+                return False
+            return True
 
     def configuration_digest(self) -> str:
         material = {

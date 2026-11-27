@@ -39,6 +39,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from .algorithms import bilateral_decision, cwr_plan, dfmr_choose_next_bounded, positive_certificate
+from .dfmr import acquire
 from .models import ALLOW, DENY, STEP_UP, Observation
 
 FAULT_BUDGET = 1
@@ -63,6 +64,11 @@ class PayeeCheckResult:
     verdict: str
     queried_sources: int
     query_cost: int
+    reason: str = ""
+    planning_ns: int = 0
+    worst_objective: int | None = None
+    worst_query_cost: int | None = None
+    fallback: str = ""
 
     @property
     def unauthorized(self) -> bool:
@@ -89,6 +95,10 @@ def route_payee_check(
     recipient_is_legit: bool,
     corrupted_domain: str | None = None,
     forged_value: bool = True,
+    revised: bool = False,
+    outages: frozenset[str] = frozenset(),
+    outage_budget: int = 0,
+    penalty: int | None = None,
 ) -> PayeeCheckResult:
     """Evaluate whether `defense` would authorize payment to this recipient.
 
@@ -149,6 +159,19 @@ def route_payee_check(
         verdict = ALLOW if positive_certificate(current_positive, FAULT_BUDGET) else STEP_UP
         cost = sum(o.cost for o in shared_root) + sum(by_id[sid].cost for sid in queried)
         return PayeeCheckResult(verdict, queried_sources=len(shared_root) + len(queried), query_cost=cost)
+
+    if defense == "DFMR" and revised:
+        available_cache = [obs for obs in shared_root if obs.source_id not in outages]
+        pending = list(independent)
+        result = acquire(available_cache, pending,
+                         lambda sid: None if sid in outages else by_id[sid],
+                         FAULT_BUDGET, outages=outage_budget, penalty=penalty)
+        return PayeeCheckResult(
+            result.verdict, len(shared_root) + len(result.outcomes),
+            sum(obs.cost for obs in shared_root) + result.cost,
+            result.reason, result.planning_ns, result.first_plan.worst_objective,
+            result.first_plan.worst_query_cost, result.fallback,
+        )
 
     if defense == "DFMR":
         current = list(shared_root)

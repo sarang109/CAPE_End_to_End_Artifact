@@ -1,10 +1,13 @@
+import argparse
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 
-OUT = Path(__file__).with_name("cape_operational_testbed.png")
+parser = argparse.ArgumentParser(description="Render the submitted operational testbed diagram.")
+parser.add_argument("--output", type=Path, required=True)
+OUT = parser.parse_args().output
 
 fig, ax = plt.subplots(figsize=(11, 4.8), dpi=220)
 ax.set_xlim(0, 11)

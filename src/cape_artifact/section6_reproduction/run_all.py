@@ -4,6 +4,7 @@ Usage: python -m cape_artifact.section6_reproduction.run_all
 """
 from __future__ import annotations
 
+import argparse
 import json
 import platform
 import sys
@@ -14,8 +15,10 @@ from . import dfmr_benchmark, factorial_workload, performance_state, planning_be
 
 
 def main() -> None:
-    output_dir = Path(__file__).resolve().parents[3] / "results" / "section6_reproduction"
-    output_dir.mkdir(parents=True, exist_ok=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    output_dir = parser.parse_args().output_dir
+    output_dir.mkdir(parents=True, exist_ok=False)
 
     started = time.time()
     results = {}

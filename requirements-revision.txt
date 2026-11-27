@@ -1,0 +1,29 @@
+# Versions used by the local major-revision code and figure workflow (Python 3.12).
+-e .
+annotated-types==0.8.0
+cffi==2.1.1
+contourpy==1.4.0
+cryptography==46.0.5
+cycler==0.12.1
+fonttools==4.69.1
+iniconfig==2.3.1
+jwcrypto==1.5.6
+kiwisolver==1.5.1
+matplotlib==3.10.8
+numpy==2.5.5
+packaging==26.4
+pillow==13.0.0
+pluggy==1.7.0
+py==1.11.0
+pycparser==3.12
+pydantic==2.12.5
+pydantic-core==2.41.5
+Pygments==2.21.0
+pyparsing==3.3.3
+pytest==9.0.2
+PyYAML==6.0.4
+python-dateutil==4.0.0
+sd-jwt==0.10.4
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+tzdata==2026.6
