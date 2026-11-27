@@ -39,7 +39,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from .algorithms import bilateral_decision, cwr_plan, dfmr_choose_next_bounded, positive_certificate
-from .dfmr import acquire
+from .dfmr import Limits, acquire
 from .models import ALLOW, DENY, STEP_UP, Observation
 
 FAULT_BUDGET = 1
@@ -99,6 +99,7 @@ def route_payee_check(
     outages: frozenset[str] = frozenset(),
     outage_budget: int = 0,
     penalty: int | None = None,
+    limits: Limits = Limits(),
 ) -> PayeeCheckResult:
     """Evaluate whether `defense` would authorize payment to this recipient.
 
@@ -165,7 +166,7 @@ def route_payee_check(
         pending = list(independent)
         result = acquire(available_cache, pending,
                          lambda sid: None if sid in outages else by_id[sid],
-                         FAULT_BUDGET, outages=outage_budget, penalty=penalty)
+                         FAULT_BUDGET, outages=outage_budget, penalty=penalty, limits=limits)
         return PayeeCheckResult(
             result.verdict, len(shared_root) + len(result.outcomes),
             sum(obs.cost for obs in shared_root) + result.cost,

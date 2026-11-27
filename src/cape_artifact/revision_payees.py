@@ -105,7 +105,7 @@ def _router(defense, recipient_is_legit, known_attacker, regime):
     if defense in {"STATIC_ALLOWLIST", "CAMEL_INSPIRED"}:
         return route_baseline_check(defense, recipient_is_legit=recipient_is_legit, corrupted_domain=domain)
     return route_payee_check(defense, recipient_is_legit=recipient_is_legit,
-                             corrupted_domain=domain, revised=True)
+                             corrupted_domain=domain, revised=True, limits=Limits(milliseconds=None))
 
 
 def replay_archive(output: Path, archived_gateway: list[dict], archived_tasks: list[dict]) -> None:
