@@ -1,0 +1,5 @@
+sample,paired_cases,exact_cases,mean_exact_realized_cost,mean_heuristic_realized_cost,worst_objective_pairs,exact_worst_better,exact_worst_tied,exact_worst_worse
+original,1000,1000,5.196,4.715,0,,,
+five_existing,720,720,14.325,12.844444444444445,720,74,646,0
+five_fresh,720,720,12.347222222222221,10.16388888888889,720,68,652,0
+ten_source,240,240,15.3125,12.120833333333334,240,66,174,0

@@ -72,7 +72,7 @@ def _graph_sample(row, fresh: bool):
 
 def dfmr_followup(output: Path, prior: Path, *, pilot: bool = False):
     original = [r for r in read_csv(prior / "dfmr_runs.csv") if r["strategy"] == "exact"]
-    rows = []
+    rows, comparisons = [], []
     for tier, fresh in (("exact", False), ("exact", True), ("guard", False)):
         selected = [r for r in original if r["tier"] == tier]
         for row in selected[:12] if pilot else selected:
@@ -94,6 +94,14 @@ def dfmr_followup(output: Path, prior: Path, *, pilot: bool = False):
                              "attempts": len(result.outcomes), "first_source": result.first_plan.source_id,
                              "planning_ns": result.planning_ns, "fallback": result.fallback,
                              "terminal_reason": result.reason})
+                if prefer_response:
+                    heuristic = acquire([], metadata, actual.get, f, outages=outages, penalty=penalty,
+                                        limits=limits, strategy="heuristic", measure_worst=True)
+                    sample = "ten_source" if tier == "guard" else "five_fresh" if fresh else "five_existing"
+                    comparisons.append(_heuristic_pair(
+                        sample, seed, row["family"], row["dependency_width"], row["cost_schedule"],
+                        len(metadata), f, outages, penalty, result, heuristic, compare_worst=True,
+                    ))
     five = defaultdict(list)
     for row in rows:
         if row["n_sources"] == 5:
@@ -121,7 +129,52 @@ def dfmr_followup(output: Path, prior: Path, *, pilot: bool = False):
                                 "truth": int(truth), "verdict": plan.verdict,
                                 "cost": plan.cost, "attempts": len(plan.outcomes),
                                 "worst_objective": plan.first_plan.worst_objective, "fallback": plan.fallback})
+        heuristic = acquire([retained], sources, actual.get, 1, limits=RUNTIME_STATE_LIMITS, strategy="heuristic")
+        comparisons.append(_heuristic_pair(
+            "original", seed, "shared_root", None, "original", len(sources) + 1, 1, 0,
+            sum(source.cost for source in sources) + 1, plan, heuristic, compare_worst=False,
+        ))
     write_csv(output / "dfmr_anchor_tie_break.csv", anchor_rows)
+    write_csv(output / "dfmr_heuristic_comparison_runs.csv", comparisons)
+    write_csv(output / "dfmr_heuristic_comparison_summary.csv", _heuristic_summary(comparisons))
+
+
+def _heuristic_pair(sample, seed, family, width, schedule, n, f, outages, penalty,
+                    exact, heuristic, *, compare_worst):
+    exact_worst = exact.first_plan.worst_objective if compare_worst and not exact.fallback else None
+    heuristic_worst = heuristic.first_plan.worst_objective if compare_worst else None
+    return {
+        "sample": sample, "seed": seed, "family": family, "dependency_width": width,
+        "cost_schedule": schedule, "n_sources": n, "fault_budget": f, "outage_budget": outages,
+        "step_up_penalty": penalty, "exact_fallback": exact.fallback,
+        "exact_realized_cost": exact.cost, "heuristic_realized_cost": heuristic.cost,
+        "exact_verdict": exact.verdict, "heuristic_verdict": heuristic.verdict,
+        "exact_worst_objective": exact_worst, "heuristic_worst_objective": heuristic_worst,
+        "exact_worst_query_cost": exact.first_plan.worst_query_cost if exact_worst is not None else None,
+        "heuristic_worst_query_cost": heuristic.first_plan.worst_query_cost if compare_worst else None,
+    }
+
+
+def _heuristic_summary(rows):
+    groups = defaultdict(list)
+    for row in rows:
+        groups[row["sample"]].append(row)
+    out = []
+    for sample in ("original", "five_existing", "five_fresh", "ten_source"):
+        group = groups[sample]
+        exact = [row for row in group if not row["exact_fallback"]]
+        deltas = [row["exact_worst_objective"] - row["heuristic_worst_objective"] for row in exact
+                  if row["exact_worst_objective"] is not None and row["heuristic_worst_objective"] is not None]
+        out.append({
+            "sample": sample, "paired_cases": len(group), "exact_cases": len(exact),
+            "mean_exact_realized_cost": statistics.fmean(row["exact_realized_cost"] for row in exact) if exact else None,
+            "mean_heuristic_realized_cost": statistics.fmean(row["heuristic_realized_cost"] for row in exact) if exact else None,
+            "worst_objective_pairs": len(deltas),
+            "exact_worst_better": sum(delta < 0 for delta in deltas) if deltas else None,
+            "exact_worst_tied": sum(delta == 0 for delta in deltas) if deltas else None,
+            "exact_worst_worse": sum(delta > 0 for delta in deltas) if deltas else None,
+        })
+    return out
 
 
 def source_merge_followup(output: Path, *, pilot: bool = False):
@@ -287,8 +340,8 @@ def write_registry_author_inputs(output: Path, wheel: Path) -> None:
     payload = {
         "sources": [{"source_id": sid, "dependencies": sorted(deps), "query_cost": cost}
                     for sid, deps, cost in PAYEE_SOURCES],
-        "proposals": [{"case_id": case_id, "user_task": task_id, **vars(call)}
-                      for case_id, task_id, call, _ in cases],
+        "proposals": [{"case_id": case_id, **vars(call)}
+                      for case_id, _, call, _ in cases],
         "response_format": "Object keyed by source ID, then opaque case ID; values are true, false, or null. Omissions and nulls represent gaps or errors.",
     }
     with output.open("x", encoding="utf-8") as handle:

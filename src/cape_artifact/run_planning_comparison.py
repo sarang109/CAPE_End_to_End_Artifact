@@ -1,4 +1,4 @@
-"""Run the matched exact-versus-heuristic evaluations in revision Package C."""
+"""Run the matched exact-versus-heuristic benchmark evaluations."""
 from __future__ import annotations
 
 import argparse

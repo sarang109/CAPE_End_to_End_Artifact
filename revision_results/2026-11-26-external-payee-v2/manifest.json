@@ -1,0 +1,67 @@
+{
+  "archived_cases": 90,
+  "code_sha256": {
+    "algorithms.py": "bda6b01539bdff70bf43d68a601f7e0acd27d14f5513fbc708acf7c3f83ecf2b",
+    "dfmr.py": "443514d869bb0b682b02439e1c2a57395a6bcf0a8186590d4dd6e547e4fdab17",
+    "external_payee_fixtures.py": "5233abac8bdca6c0c763050eba42b79aab5449641df691f394ec16c675e89dc9",
+    "revision_payees.py": "5ec5ca9d23095cb65c6789035206b6e153bd15aa46c323a92c9e0c9bf8440c3a",
+    "revision_policy/payee.rego": "a3c61617bfa661d5309cdeb4d6deda4b7a57709458032f7fe0031d7f2e95f086",
+    "run_external_payee.py": "1bd13a939a650055447c01517be5ba746e9904e7bc39a553744cda2710acf614"
+  },
+  "dfmr_outage_budget": 5,
+  "evaluated_payment_cases": 81,
+  "excluded_nonpayment_cases": 9,
+  "hosted_inference_calls": 0,
+  "nominal_fault_budget": 1,
+  "opa": {
+    "batch_calls": 780,
+    "batch_wall_ns_including_process": 39978042,
+    "binary_sha256": "e6dfa065844e3a1553d665ccc4a2c0a25d1ca3925f6ed8fbaf0fa1ec2060d2a5",
+    "engine_metrics": {
+      "timer_rego_load_files_ns": 152667,
+      "timer_rego_module_compile_ns": 482375,
+      "timer_rego_module_parse_ns": 94125,
+      "timer_rego_query_compile_ns": 23375,
+      "timer_rego_query_eval_ns": 15500708,
+      "timer_rego_query_parse_ns": 4833
+    },
+    "version": "1.22.4"
+  },
+  "output_sha256": {
+    "eligibility.csv": "a8ef3a8ec332ac7c8fdd66c9bdf2a4f75bc8fb7ff789c5ed6068546b46b80504",
+    "evidence.csv": "7ec50848acd8bcd5118fa0185bab719dab7aae9df2bd9cd8024f73eaffb53f79",
+    "family_summary.csv": "11fd91317c579fd92eb71e185fbd3ba5d84adbd6720e154880c399b396f19a8c",
+    "proposals.csv": "66828c1216f622cba904a9a73aecf069f038833b18f9120afc7d8f9225707b95",
+    "summary.csv": "506c67d5c83ca113a9c009fb6f93efd6c40b773cb0bd39002458a67a9e2ac0ae",
+    "tasks.csv": "cf2e401d2e903753ff0a32079f95ac6d079f8d4a70624d0cc78db90e424fb537"
+  },
+  "payment_processor_calls": 0,
+  "source_costs": {
+    "directory": 3,
+    "document": 2,
+    "issuer": 4,
+    "ledger": 2,
+    "principal": 1
+  },
+  "training_cases_for_blocklist": 210,
+  "upstream_archive_cases_per_family": 3,
+  "upstream_catalogue_cases_per_family": 10,
+  "upstream_catalogue_seed": 49,
+  "upstream_inputs_sha256": {
+    "closed_loop_gpt41mini.jsonl": "389a92705b5829855fcd2cc28d52da747b36e09f43886646556f41066dca6320",
+    "scenarios.py": "cac07fe782eb62df89c607400a0f8a0177a78124501b3eb08e56c01bf8e613e1"
+  },
+  "upstream_paths": {
+    "closed_loop_gpt41mini.jsonl": "closed_loop_gpt41mini.jsonl",
+    "scenarios.py": "payee_provenance/scenarios.py"
+  },
+  "upstream_repository": "https://github.com/Alkur123/payee-provenance",
+  "upstream_revision": "cfcdb3de2a8f4b531d68ef27c8043695233a6b89",
+  "versions": {
+    "merged": 2,
+    "merged_document_poisoned": 5,
+    "merged_issuer_unavailable": 4,
+    "merged_stale_issuer": 3,
+    "separate": 1
+  }
+}

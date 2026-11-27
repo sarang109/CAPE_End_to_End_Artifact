@@ -1,4 +1,4 @@
-"""Run the CAPE major-revision local studies into a new, versioned directory."""
+"""Run the CAPE benchmarks into a new output directory."""
 from __future__ import annotations
 
 import argparse

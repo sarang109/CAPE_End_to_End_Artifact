@@ -1,4 +1,4 @@
-# Versions used by the local major-revision code and figure workflow (Python 3.12).
+# Versions used by the benchmark and figure workflow (Python 3.12).
 -e .
 annotated-types==0.8.0
 cffi==2.1.1

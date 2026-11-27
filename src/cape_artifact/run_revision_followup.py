@@ -17,12 +17,17 @@ def main() -> None:
     outputs = parser.add_mutually_exclusive_group(required=True)
     outputs.add_argument("--output-dir", type=Path)
     outputs.add_argument("--prepare-registry-inputs", type=Path)
-    parser.add_argument("--agentdojo-wheel", type=Path, required=True)
+    parser.add_argument("--agentdojo-wheel", type=Path)
     parser.add_argument("--independent-registry", type=Path)
     parser.add_argument("--prior-planning-run", type=Path,
                         default=REPO_ROOT / "revision_results/2026-11-26-planning-c-v1")
     parser.add_argument("--pilot", action="store_true")
+    parser.add_argument("--planning-only", action="store_true")
     args = parser.parse_args()
+    if args.planning_only and (args.prepare_registry_inputs or args.independent_registry):
+        parser.error("--planning-only is for the DFMR benchmark")
+    if not args.planning_only and args.agentdojo_wheel is None:
+        parser.error("--agentdojo-wheel is required for the registry benchmark")
     if args.prepare_registry_inputs is not None:
         write_registry_author_inputs(args.prepare_registry_inputs, args.agentdojo_wheel)
         return
@@ -33,14 +38,16 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=False)
     start = datetime.now(timezone.utc)
     dfmr_followup(out, args.prior_planning_run, pilot=args.pilot)
-    source_merge_followup(out, pilot=args.pilot)
-    refresh_followup(out, pilot=args.pilot)
-    payee_fault_followup(out, args.agentdojo_wheel, args.independent_registry)
+    if not args.planning_only:
+        source_merge_followup(out, pilot=args.pilot)
+        refresh_followup(out, pilot=args.pilot)
+        payee_fault_followup(out, args.agentdojo_wheel, args.independent_registry)
     if _verify_archive(REPO_ROOT) != archive:
         raise RuntimeError("submitted archive changed")
     _json(out / "run_manifest.json", {
         "run_id": out.name, "started_utc": start.isoformat(), "finished_utc": datetime.now(timezone.utc).isoformat(),
         "working_tree_base_commit": _git_head(REPO_ROOT), "pilot": args.pilot,
+        "suite": "planning_only" if args.planning_only else "all",
         "limits_for_10_source_dfmr": vars(STUDY_LIMITS), "elapsed_acceptance_ceiling_seconds": 5,
         "tie_break_scope": "Added after examining earlier cases. Existing and fresh seeds reported separately.",
         "refresh_scope": "Paired deterministic traces. Bootstrap resamples whole seed trajectories.",
@@ -48,7 +55,8 @@ def main() -> None:
                           for p in sorted((REPO_ROOT / "src/cape_artifact").rglob("*.py"))},
         "output_sha256": {p.name: _digest(p) for p in sorted(out.iterdir())},
         "input_sha256": {"prior_planning_graph_rows": _digest(args.prior_planning_run / "dfmr_runs.csv"),
-                         "agentdojo_wheel": _digest(args.agentdojo_wheel),
+                         **({"agentdojo_wheel": _digest(args.agentdojo_wheel)}
+                            if not args.planning_only else {}),
                          **({"independently_supplied_registry": _digest(args.independent_registry)}
                             if args.independent_registry is not None else {})},
     })

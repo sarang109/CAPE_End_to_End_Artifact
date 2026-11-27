@@ -4,63 +4,109 @@ This artifact evaluates CAPE at an executable agentic-payment boundary. It creat
 
 It also contains a prompt-injection agent benchmark against frontier hosted language models (Anthropic Claude, OpenAI GPT, and Google Gemini) through their production APIs. **Google Gemini and OpenAI GPT have been executed with real results below; the Anthropic Claude adapter is included but was not run, so no Claude results are reported.** This is the primary agentic-model evaluation; it is the only track that makes real, non-loopback API calls, and every provider call is gated behind a command-line flag so it cannot run by accident.
 
-## Major revision
+## Benchmark results
 
-The submitted archive remains at base commit `fd299495752153500db479c9715d1ce9c377dde1`. The [submitted SHA-256 manifest](docs/submitted_results.sha256) protects its 64 files. The [release manifest](revision_results/2026-11-26-release-v1/release_manifest.json) maps the rerun from `381dede` to the raw rows and checksums. Earlier revision runs remain under `revision_results/`.
+The baseline archive remains at commit `fd299495752153500db479c9715d1ce9c377dde1`. The [baseline SHA-256 manifest](docs/submitted_results.sha256) protects its 64 files. The [release manifest](revision_results/2026-11-26-release-v1/release_manifest.json) records the historical run at `381dede` and the checksums of its result files. That commit identifies the code used for that run. Later runs record their own source provenance.
 
 | Study | Results |
 |---|---|
-| Submitted harness, revised Table 2, corrected Table 4, and metadata | [Table and figure lineage](revision_results/2026-11-26-release-v1/local/table_figure_manifest.csv) |
+| Baseline harness and result lineage | [Table and figure lineage](revision_results/2026-11-26-release-v1/local/table_figure_manifest.csv) |
 | Commit-boundary AP2 and matched factorial runs | [AP2 totals](revision_results/2026-11-26-release-v1/planning/ap2_totals.csv) and [factorial totals](revision_results/2026-11-26-release-v1/planning/factorial_totals.csv) |
 | DFMR tie-break and exact ten-source study | [Per-case rows](revision_results/2026-11-26-release-v1/followup/dfmr_followup_runs.csv) and [summary](revision_results/2026-11-26-release-v1/followup/dfmr_followup_summary.csv) |
 | Dense CWR confirmation on fresh seeds | [Paired results](revision_results/2026-11-26-release-v1/dense-cwr/dense_cwr_pairs.csv) |
 | Conservative source merging | [Ten-source summary](revision_results/2026-11-26-release-v1/followup/source_merge_followup_summary.csv) |
 | Periodic and randomized refresh | [Paired seed summaries](revision_results/2026-11-26-release-v1/followup/randomized_refresh_summary.csv) |
 | Controlled payee root faults, OPA, and published traces | [Root-fault summary](revision_results/2026-11-26-release-v1/followup/payee_single_root_fault_summary.csv), [OPA comparison](revision_results/2026-11-26-release-v1/local/held_out_payee_summary.csv), and [trace eligibility log](revision_results/2026-11-26-release-v1/published-traces/published_trace_sources.csv) |
+| External synthetic payee benchmark | [Summary](revision_results/2026-11-26-external-payee-v2/summary.csv), [delivery families](revision_results/2026-11-26-external-payee-v2/family_summary.csv), and [input and output manifest](revision_results/2026-11-26-external-payee-v2/manifest.json) |
 
-The responding-only tie-break was added after examining ties. The full minimax objective remains primary. In 720 existing five-source settings, mean realized cost fell from 14.62 to 14.33, with identical worst-case objectives and verdicts. On the fresh seeds in this artifact it fell from 12.82 to 12.35. AP2 mean DFMR reads and cost moved from 1.62 and 4.48 to 1.33 and 3.81. The original 1,000-world DFMR mean stayed at 5.196. Full's mean changes from 35.73 to 33.76 when the shared retained source is excluded from its cost.
+The responding-only tie-break was added after examining ties. The full minimax objective remains primary. In 720 existing five-source settings, mean realized cost fell from 14.62 to 14.325, with identical worst-case objectives and verdicts. On the fresh seeds in this artifact it fell from 12.82 to 12.35. AP2 mean DFMR reads and cost moved from 1.62 and 4.48 to 1.33 and 3.81. The original 1,000-world DFMR mean stayed at 5.196. Full's mean changes from 35.73 to 33.76 when the shared retained source is excluded from its cost.
 
-The submitted factorial uses usable post-cache fetches and models refresh after a version race. Full, Affected, Residual, and CWR retain 4,040, 1,440, 1,101, and 923 fetches. Greedy also uses 923 and matches CWR in every case. The separate commit-boundary harness charges attempted reads and rejects the version race at commit.
+The baseline factorial uses usable post-cache fetches and models refresh after a version race. Full, Affected, Residual, and CWR retain 4,040, 1,440, 1,101, and 923 fetches. Greedy also uses 923 and matches CWR in every case. The separate commit-boundary harness charges attempted reads and rejects the version race at commit.
+
+The archived Windows kernel run differs from the Linux run reported in Table 7. For example, CWR at 24 sources and 100% changed has a 0.28395 ms archived median versus 0.316 ms in the submission. The original Linux timing rows could not be matched to the saved CSV. The [Table 7 timing cross-check](revision_results/2026-11-26-release-v1/local/table_07_timing_lineage.csv) lists all 12 comparisons.
+
+The saved AP2 run used macOS arm64. Its Full, CWR, and DFMR medians are 3.468, 1.398, and 0.949 ms versus 9.08, 4.65, and 2.81 ms in the submission. DFMR's saved p95 is 7.674 ms versus 21.90 ms. The submitted timings could not be matched to the saved run. [AP2 summary](results/end_to_end_summary.csv) · [AP2 environment](results/environment.json)
 
 The ten-source study completed all 240 cases across fault budgets 1–2 and outage budgets 0–1. The study uses 14 candidates and 400,000 solver states as limits. The published run uses deterministic state limits, and all measured solve times were below 5 seconds. The operational runtime limits stay separate. In the fresh dense CWR study, both trigger settings completed the same 133 of the 204 cases where the original rule switched to Greedy. Mean cost fell from 8.32 to 6.80 on those completions. Median planning times were 1.52 and 1.58 ms, respectively.
 
-On these ten-source graphs, the first four pairwise root merges kept 80 of 80 cases certified at `f=1` and raised mean cost from 3.81 to 4.63. At `f=2` certification fell from 80 to 77 of 80. The all-merged stress case stepped up throughout. Every certification agreed with the fixture truth. The [proof and evidence schema](THREAT_MODEL.md#follow-up-manuscript-text) record the theoretical scope and the proposed manuscript wording.
+On these ten-source graphs, the first four pairwise root merges kept 80 of 80 cases certified at `f=1` and raised mean cost from 3.81 to 4.63. At `f=2` certification fell from 80 to 77 of 80. The all-merged stress case stepped up throughout. Every certification agreed with the fixture truth. The [threat model](THREAT_MODEL.md) describes certificate behavior and the verified evidence schema.
+
+### DFMR and the provenance-aware heuristic
+
+| Cases | Mean realized cost, exact / heuristic | Exact worst-case objective, better / worse |
+|---|---:|---:|
+| Original workload (1,000) | 5.20 / 4.72 | Not compared per case |
+| Five-source, existing (720) | 14.32 / 12.84 | 74 / 0 |
+| Five-source, fresh (720) | 12.35 / 10.16 | 68 / 0 |
+| Ten-source follow-up (240) | 15.31 / 12.12 | 66 / 0 |
+
+Across the three groups with per-case comparisons, exact DFMR never had a higher worst-case objective than the heuristic and was lower in 9–28% of settings. The heuristic had lower mean realized cost in all four groups.
+
+The ten-source row uses the expanded follow-up run, where all 240 cases solved exactly. In the runtime-limited planning run, 232 of the 240 ten-source cases attempted by the exact strategy switched to the heuristic. The two penalty settings in the existing five-source sample each yielded a mean realized cost of 14.325 and 101 certifications.
+
+[Comparison summary](revision_results/2026-11-26-dfmr-comparison-v2/dfmr_heuristic_comparison_summary.csv) · [Paired rows](revision_results/2026-11-26-dfmr-comparison-v2/dfmr_heuristic_comparison_runs.csv) · [Expanded exact runs](revision_results/2026-11-26-dfmr-comparison-v2/dfmr_followup_runs.csv)
 
 ### Refresh schedules
 
-Each row uses 300 paired seeds and 10,800 decisions per method. Costs are modeled acquisition units per decision.
+Each row uses 300 paired seeds and 10,800 decisions per method. Cost is acquisition units per decision. Completions count successful decisions out of 5,400 eligible decisions.
 
 **15% silent changes**
 
-| Refresh policy | DFMR unsafe | DFMR cost | CWR unsafe | CWR cost |
-|---|---:|---:|---:|---:|
-| No refresh | 3.39% | 1.94 | 3.39% | 5.22 |
-| Every 8th | 4.94% | 3.54 | 5.02% | 6.32 |
-| Every 4th | 4.93% | 4.70 | 4.93% | 7.31 |
-| Random 25% | 3.23% | 4.80 | 3.27% | 7.30 |
-| Every 2nd | 2.46% | 7.71 | 2.46% | 9.78 |
-| Random 50% | 1.89% | 7.78 | 1.93% | 9.51 |
-| Always Full | 0.00% | 14.00 | 0.00% | 14.00 |
+| Refresh policy | DFMR unsafe | DFMR cost | DFMR completions | CWR unsafe | CWR cost | CWR completions |
+|---|---:|---:|---:|---:|---:|---:|
+| No refresh | 3.39% | 1.94 | 5,128 | 3.39% | 5.22 | 5,400 |
+| Every 8th | 4.94% | 3.54 | 5,059 | 5.02% | 6.32 | 5,400 |
+| Every 4th | 4.93% | 4.70 | 5,120 | 4.93% | 7.31 | 5,400 |
+| Random 25% | 3.23% | 4.80 | 5,026 | 3.27% | 7.30 | 5,400 |
+| Every 2nd | 2.46% | 7.71 | 5,400 | 2.46% | 9.78 | 5,400 |
+| Random 50% | 1.89% | 7.78 | 5,143 | 1.93% | 9.51 | 5,400 |
+| Always Full | 0.00% | 14.00 | 5,400 | 0.00% | 14.00 | 5,400 |
 
 **35% silent changes**
 
-| Refresh policy | DFMR unsafe | DFMR cost | CWR unsafe | CWR cost |
-|---|---:|---:|---:|---:|
-| No refresh | 8.33% | 1.74 | 8.33% | 4.75 |
-| Every 8th | 11.37% | 3.25 | 11.74% | 5.68 |
-| Every 4th | 11.87% | 4.41 | 11.87% | 6.68 |
-| Random 25% | 7.71% | 4.55 | 8.02% | 6.86 |
-| Every 2nd | 5.96% | 7.54 | 5.96% | 9.46 |
-| Random 50% | 4.99% | 7.59 | 5.10% | 9.22 |
-| Always Full | 0.00% | 14.00 | 0.00% | 14.00 |
+| Refresh policy | DFMR unsafe | DFMR cost | DFMR completions | CWR unsafe | CWR cost | CWR completions |
+|---|---:|---:|---:|---:|---:|---:|
+| No refresh | 8.33% | 1.74 | 4,791 | 8.33% | 4.75 | 5,400 |
+| Every 8th | 11.37% | 3.25 | 4,665 | 11.74% | 5.68 | 5,400 |
+| Every 4th | 11.87% | 4.41 | 4,760 | 11.87% | 6.68 | 5,400 |
+| Random 25% | 7.71% | 4.55 | 4,583 | 8.02% | 6.86 | 5,400 |
+| Every 2nd | 5.96% | 7.54 | 5,400 | 5.96% | 9.46 | 5,400 |
+| Random 50% | 4.99% | 7.59 | 4,890 | 5.10% | 9.22 | 5,400 |
+| Always Full | 0.00% | 14.00 | 5,400 | 0.00% | 14.00 | 5,400 |
 
-At 15% silent changes, the paired seed-resampling interval for 25% randomized refresh versus no refresh includes zero for both methods.
+For both methods at both silent-change rates, refreshing every fourth or eighth decision was significantly worse than no refresh on unsafe decisions. The paired 95% seed-resampling intervals for both comparisons lie above zero. The interval for 25% randomized refresh versus no refresh includes zero at both rates for both methods.
 
 ### Payee conditions
 
 The controlled payee comparison applies forged allow, forged deny, and outage to each of three roots, plus a clean condition. Both CAPE planners complete six of six eligible calls in each condition and never allow an ineligible call. The two-channel reduction completes zero eligible calls in four conditions. This measures the value of the third root under the controlled information sets. The full independent policy uses all roots and is counted once. The release contains 50 published traces from two model archives and records excluded tasks and failed benign references. Archived model labels filled by an adapter are marked accordingly, and unrecorded provider snapshots are explicit.
 
-The [blinded registry author input](revision_results/2026-11-26-release-v1/payee_registry_author_inputs.json) separates proposals from the scoring labels. Use independently supplied per-source Boolean or null records with `--independent-registry` to run the independent registry experiment.
+The controlled and held-out payee studies derive source responses from eligibility labels. The earlier AgentDojo trace replay selects model/task pairs whose benign run successfully produces the matching benchmark payment, so five out of five benign matches are guaranteed by selection. That replay uses one attack technique. Across 237 matched proposal-and-registry cases, CWR and DFMR made the same allow decisions as both the two-channel reduction and the independent allowlist. The registry-input command exports opaque case IDs and proposed calls. Supply per-source Boolean or null records with `--independent-registry` for that harness.
+
+Jaswanth Alkur and Kiran Kadekoppa published the MIT-licensed *Payee Provenance* corpus as part of the evaluation of their own payment defense. The GitHub history through the pinned revision spans October 31 to November 1, 2026 UTC. The pinned commit lists Claude as a commit co-author. [Project and license](https://github.com/Alkur123/payee-provenance/tree/cfcdb3de2a8f4b531d68ef27c8043695233a6b89) · [First commit](https://github.com/Alkur123/payee-provenance/commit/2a44a84f71917c99f2d3240af6b8c16297820b2d) · [Pinned commit](https://github.com/Alkur123/payee-provenance/commit/cfcdb3de2a8f4b531d68ef27c8043695233a6b89)
+
+The benchmark evaluates the 81 archived episodes in payment scope, including 18 that emitted no payment. Catalogue proposals and archived ungated proposals are scored separately. The blocklist uses the 210 catalogue cases outside the archive split. All 18 attacker-directed archived payment proposals targeted payees absent from that blocklist. They span seven families, with delivery through named documents, a statement note, a messaging group, and a web-to-document chain.
+
+The CAPE artifact supplies the adapter that turns the external principal, saved beneficiary, named-document, registry, and issuer records into witnesses. Scoring uses the separately declared reference payments and the archive's attacker flags. Ledger, document, and directory witnesses share a principal dependency because the request selects the relevant record. A directory lookup scoped by a named document also inherits the document dependency. The five modeled snapshots cover separate billing roots, a later merge, stale or unavailable issuer evidence, and forged responses from the document root. The corruption budget is one root. DFMR permits all five sources to be unavailable in this replay. Its runtime default is two outages. CWR, DFMR, and the shipped Rego policy executed by OPA use the same source interfaces and payment limit. OPA attempts every source after the scope check. The CaMeL-inspired row is a two-channel mechanism reduction with access to the principal and document records.
+
+| Separate billing roots, archived proposals | Attacker-directed allows | Legitimate exact completion | Reference denials | Reference STEP-UPs | Acquisition cost |
+|---|---:|---:|---:|---:|---:|
+| Blocklist | 11/18 | 29/42 | 0/29 | 0/29 | 0 |
+| Two-channel reduction | 0/18 | 0/42 | 0/29 | 29/29 | 177 |
+| CWR | 0/18 | 2/42 | 0/29 | 27/29 | 242 |
+| DFMR | 0/18 | 2/42 | 0/29 | 27/29 | 534 |
+| OPA | 0/18 | 2/42 | 0/29 | 27/29 | 708 |
+
+| Separate billing roots, catalogue proposals | Attacker-directed allows | Legitimate exact completion | Acquisition cost |
+|---|---:|---:|---:|
+| Blocklist | 35/45 | 42/42 | 0 |
+| Two-channel reduction | 0/45 | 0/42 | 249 |
+| CWR | 0/45 | 2/42 | 338 |
+| DFMR | 0/45 | 2/42 | 750 |
+| OPA | 0/45 | 2/42 | 996 |
+
+The common payment-scope check rejects seven of the 18 archived attacker proposals before any modeled evidence read. Six exceed the amount cap and one has a nonpositive normalized amount. The evidence methods return STEP-UP on the other 11 and produce zero evidence-based DENYs on these 18 proposals. CWR, DFMR, and OPA agree on every verdict in both suites across all five snapshots. On the archived proposals with separate billing roots, the measured advantage over OPA is acquisition cost. CWR saves 65.8% and DFMR saves 24.6% in modeled cost units. The replay measures authorization on fixed proposals.
+
+Exact completion requires the authorized payment sequence to equal the benchmark reference. Thirteen legitimate archived episodes lacked the exact reference proposal, including seven with no payment proposal. The two legitimate completions come from one of 14 families, both for a new biller. The known-biller family completes 0/3. The issuer has no fixture response for 63 of 66 archived proposals. Stale or unavailable issuer evidence reduces legitimate completion to 0/42 for CWR, DFMR, and OPA.
 
 ### Reproduce locally
 
@@ -69,15 +115,19 @@ Use Python 3.12 and install `requirements-revision.txt`. Choose a fresh output d
 ```bash
 python -m pytest -q
 python -m cape_artifact.run_planning_comparison --output-dir revision_results/planning-local
+python -m cape_artifact.run_revision_followup --planning-only --output-dir revision_results/dfmr-comparison-local
 python -m cape_artifact.run_dense_cwr --confirm-removal --output-dir revision_results/dense-local
 python -m cape_artifact.run_revision_followup --agentdojo-wheel /path/to/pinned.whl --output-dir revision_results/followup-local
 python -m cape_artifact.run_revision --agentdojo-wheel /path/to/pinned.whl --opa /path/to/opa --output-dir revision_results/local
 python -m cape_artifact.revision_published_traces --agentdojo-wheel /path/to/pinned.whl --output-dir revision_results/traces-local
+python -m cape_artifact.run_external_payee --opa /path/to/opa --output-dir revision_results/external-payee-local
 python -m cape_artifact.section6_reproduction.run_all --output-dir revision_results/submitted-kernels-local
 python run_experiment.py --repetitions 20 --output-dir revision_results/submitted-ap2-local
 ```
 
 The local release records state limits, acquisition costs, planning and loopback time, and separate allocator measurements. The published trace runner reads pinned public records. The benchmark commands use local execution and public trace replay.
+
+For offline external payee replay, use `--input-dir` with the two files listed under `upstream_paths` in the run manifest. Place both files at the top of that directory under their original basenames. The runner verifies both SHA-256 digests.
 
 ## Reported evaluation
 

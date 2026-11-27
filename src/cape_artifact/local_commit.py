@@ -62,6 +62,9 @@ class LocalCommit:
             """)
             db.execute("INSERT OR IGNORE INTO policy_state VALUES (1, 0, 0, ?, ?)",
                        (self._policy_payload(policy), budget))
+            stored, stored_budget = self._snapshot(db)
+            if stored.policy != policy or stored_budget != budget_cents:
+                raise ValueError("constructor policy or budget differs from persisted configuration")
 
     def _connect(self) -> sqlite3.Connection:
         return sqlite3.connect(self.path, timeout=10)

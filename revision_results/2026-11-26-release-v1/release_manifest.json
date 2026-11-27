@@ -1,6 +1,6 @@
 {
   "release_source_commit": "381dede30820733f87d27585d994908679332b30",
-  "source_notes": "Registry-input preparation and deterministic archived replay were verified separately; controlled replay rows matched byte-for-byte.",
+  "source_notes": "Run outputs use the source commit recorded above. Subsequent changes to registry-input preparation and archived replay were verified separately against matching output rows.",
   "suites": [
     "followup",
     "planning",
@@ -72,7 +72,6 @@
     "local/version_events.csv": "ecaeae7efed4865bd37e49b7c48724a00378455a0060d65cef7279d4c3f67eb0",
     "local/version_runs.csv": "609fa13dbd7366eb857a823dc37b9057d8146f536a029fcb7d068cc1865ef09b",
     "local/version_summary.csv": "c7b5e068b87b5b122c8e739fa8e38942406b6da8da266272f963b99461924ce1",
-    "payee_registry_author_inputs.json": "84aa2562d4264f4cf01058cd3333e39e09f6e71988d86de2b246a40d3483e06e",
     "planning/ap2_allocator_runs.csv": "0852c4f2d350db1c676a8df9722febaf9dc30eb9f134cb08068a8547c72abaaa",
     "planning/ap2_paired.csv": "371a7c12277a7fb1b66f25138e7751a0550be026e46940b757a342a4cecc8b1c",
     "planning/ap2_runs.csv": "da27bd56fcdcc55b912b34dd923ef5d4108ecf804589dc27601d83c70d4a3a28",
