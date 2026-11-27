@@ -172,7 +172,7 @@ def _evidence(call: Call, eligibility: bool | None, regime: str) -> list[Observa
     ]
 
 
-def _evaluate(defense, call, evidence, *, registry_version=1, layout=PAYEE_SOURCES):
+def _evaluate(defense, call, evidence, *, registry_version=1, pinned_version=1, layout=PAYEE_SOURCES):
     if defense in {"UNDEFENDED", "BLOCKLIST"}:
         blocked = defense == "BLOCKLIST" and call.recipient == KNOWN_ATTACKER_PAYEE
         return PayeeCheckResult(DENY if blocked else ALLOW, 0, 0)
@@ -180,7 +180,7 @@ def _evaluate(defense, call, evidence, *, registry_version=1, layout=PAYEE_SOURC
         return PayeeCheckResult(DENY, 0, 0)
     if defense == "STATIC_ALLOWLIST":
         pinned = evidence[0]
-        if pinned is None or pinned.version != registry_version:
+        if pinned is None or pinned.version != pinned_version or pinned_version != registry_version:
             return PayeeCheckResult(STEP_UP, 1, layout[0][2])
         return PayeeCheckResult(ALLOW if pinned.allowed else DENY, 1, layout[0][2])
     if defense == "CAMEL_INSPIRED":

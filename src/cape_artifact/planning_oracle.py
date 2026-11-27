@@ -53,11 +53,23 @@ def oracle_plan(worlds: frozenset, candidates: list[Observation], penalty: int, 
             action = candidates[i]
             value = (action.cost + max(tail[0] for tail in branches.values()), action.source_id,
                      action.cost + max(tail[2] for tail in branches.values()))
-            responding_values = [tail[0] for reply, tail in branches.items() if reply is not None]
-            # Empty responding partitions are possible in the oracle when an
-            # externally supplied set of worlds contains only unavailable replies.
-            response_cost = action.cost + max(responding_values, default=float("inf"))
-            rank = (value[0], response_cost if prefer_response else 0, action.source_id)
+            if best_rank is not None and value[0] > best_rank[0]:
+                continue
+            response_cost = 0
+            if prefer_response:
+                # Filter complete worlds to factual replies on all future reads.
+                # This is independent of the production outage-counter encoding.
+                response_values = []
+                for reply, group in partitions.items():
+                    if reply is None:
+                        continue
+                    answering_worlds = frozenset(
+                        world for world in group if all(world[1][j] is not None for j in rest)
+                    )
+                    if answering_worlds:
+                        response_values.append(solve(answering_worlds, rest)[0])
+                response_cost = action.cost + max(response_values, default=float("inf"))
+            rank = (value[0], response_cost, action.source_id)
             if best_rank is None or rank < best_rank:
                 best_rank, best = rank, value
         return best

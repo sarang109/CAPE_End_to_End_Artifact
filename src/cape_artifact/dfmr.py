@@ -160,17 +160,22 @@ class WorldModel:
                 return (0 if certified else self.penalty, 0, certified, -1)
             best = best_rank = None
             for i in self.indices(node[2]):
-                branches = [(outcome, solve(branch)) for outcome, branch in self.branches(node, i)]
+                branches = [(outcome, branch, solve(branch)) for outcome, branch in self.branches(node, i)]
                 cost = self.sources[i].cost
-                worst = cost + max(tail[0] for _, tail in branches)
-                # Use the same continuation value, restricted to factual replies
-                # for this first query. Later outages remain feasible.
-                response_worst = max(tail[0] for outcome, tail in branches if outcome is not None)
-                rank = (worst, cost + response_worst if self.prefer_response else 0, i)
+                worst = cost + max(tail[0] for _, _, tail in branches)
+                if best_rank is not None and worst > best_rank[0]:
+                    continue
+                response_worst = worst
+                if self.prefer_response and node[3]:
+                    # The secondary objective excludes unavailability throughout
+                    # the recurrence. Actual execution keeps its outage budget.
+                    response_worst = cost + max(solve((*branch[:3], 0))[0]
+                                                for outcome, branch, _ in branches if outcome is not None)
+                rank = (worst, response_worst if self.prefer_response else 0, i)
                 if best_rank is None or rank < best_rank:
                     best_rank = rank
-                    best = (worst, cost + max(tail[1] for _, tail in branches),
-                            all(tail[2] for _, tail in branches), i)
+                    best = (worst, cost + max(tail[1] for _, _, tail in branches),
+                            all(tail[2] for _, _, tail in branches), i)
             solved[node] = best
             return best
 
